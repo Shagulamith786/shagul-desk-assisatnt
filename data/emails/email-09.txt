@@ -1,0 +1,9 @@
+From: Vikram Rathore <purchase@jaipurmetalcraft.example.in>
+To: orders@meridiansupply.example.in
+Date: 2026-11-29 09:03
+Subject: Cancel order MS-10257
+
+Please cancel MS-10257 (5 HP gear pumps). The project has been postponed. Confirm there will be no charges.
+
+Vikram Rathore
+Jaipur Metalcraft

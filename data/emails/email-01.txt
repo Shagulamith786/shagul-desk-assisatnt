@@ -1,0 +1,18 @@
+From: Rohit Kulkarni <purchase@apexindustries.example.in>
+To: orders@meridiansupply.example.in
+Date: 2026-11-24 09:12
+Subject: New order - valves and fittings
+
+Hi team,
+
+Please book the following against our usual account:
+
+- MS-VLV-0200 x 40
+- MS-FIT-0250 x 100
+- MS-FST-0160 x 10 boxes
+
+Required at our Chakan plant by 5 December. Please confirm the delivery date.
+
+Regards,
+Rohit Kulkarni
+Purchase, Apex Industries

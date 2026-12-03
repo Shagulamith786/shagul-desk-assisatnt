@@ -1,0 +1,201 @@
+sku,name,category,unit_price,unit,stock,hazardous,specs
+MS-VLV-0100,4-inch Stainless Steel Check Valve,Valves,5945,each,0,no,size=4-inch; material=Stainless Steel; type=Check; pressure_rating=300 psi
+MS-VLV-0110,2-inch Brass Butterfly Valve,Valves,2535,each,319,no,size=2-inch; material=Brass; type=Butterfly; pressure_rating=600 psi
+MS-VLV-0120,4-inch PVC Check Valve,Valves,1370,each,251,no,size=4-inch; material=PVC; type=Check; pressure_rating=150 psi
+MS-VLV-0130,1/2-inch Stainless Steel Butterfly Valve,Valves,910,each,85,no,size=1/2-inch; material=Stainless Steel; type=Butterfly; pressure_rating=600 psi
+MS-VLV-0140,1.5-inch Brass Check Valve,Valves,1120,each,0,no,size=1.5-inch; material=Brass; type=Check; pressure_rating=600 psi
+MS-VLV-0150,1/2-inch PVC Gate Valve,Valves,180,each,75,no,size=1/2-inch; material=PVC; type=Gate; pressure_rating=150 psi
+MS-VLV-0160,1.5-inch PVC Gate Valve,Valves,550,each,550,no,size=1.5-inch; material=PVC; type=Gate; pressure_rating=150 psi
+MS-VLV-0170,3-inch Brass Gate Valve,Valves,3065,each,136,no,size=3-inch; material=Brass; type=Gate; pressure_rating=300 psi
+MS-VLV-0180,1-inch Stainless Steel Butterfly Valve,Valves,1990,each,567,no,size=1-inch; material=Stainless Steel; type=Butterfly; pressure_rating=300 psi
+MS-VLV-0190,3-inch Cast Iron Ball Valve,Valves,2335,each,545,no,size=3-inch; material=Cast Iron; type=Ball; pressure_rating=600 psi
+MS-VLV-0200,2-inch Brass Ball Valve,Valves,1935,each,438,no,size=2-inch; material=Brass; type=Ball; pressure_rating=300 psi
+MS-VLV-0210,2-inch Brass Gate Valve,Valves,2165,each,557,no,size=2-inch; material=Brass; type=Gate; pressure_rating=150 psi
+MS-VLV-0220,1/2-inch Brass Gate Valve,Valves,495,each,711,no,size=1/2-inch; material=Brass; type=Gate; pressure_rating=150 psi
+MS-VLV-0230,4-inch Cast Iron Globe Valve,Valves,5090,each,324,no,size=4-inch; material=Cast Iron; type=Globe; pressure_rating=300 psi
+MS-VLV-0240,3-inch Brass Globe Valve,Valves,4000,each,692,no,size=3-inch; material=Brass; type=Globe; pressure_rating=600 psi
+MS-VLV-0250,4-inch Stainless Steel Globe Valve,Valves,8610,each,453,no,size=4-inch; material=Stainless Steel; type=Globe; pressure_rating=150 psi
+MS-VLV-0260,4-inch Stainless Steel Ball Valve,Valves,6315,each,467,no,size=4-inch; material=Stainless Steel; type=Ball; pressure_rating=150 psi
+MS-VLV-0270,3-inch Brass Ball Valve,Valves,2905,each,0,no,size=3-inch; material=Brass; type=Ball; pressure_rating=600 psi
+MS-VLV-0280,3-inch PVC Ball Valve,Valves,1090,each,351,no,size=3-inch; material=PVC; type=Ball; pressure_rating=150 psi
+MS-VLV-0290,3/4-inch Cast Iron Gate Valve,Valves,635,each,0,no,size=3/4-inch; material=Cast Iron; type=Gate; pressure_rating=300 psi
+MS-FIT-0100,3-inch PVC 90-degree Elbow,Pipe Fittings,110,each,410,no,size=3-inch; material=PVC; type=90-degree Elbow
+MS-FIT-0110,3-inch Galvanized Steel Flange,Pipe Fittings,415,each,0,no,size=3-inch; material=Galvanized Steel; type=Flange
+MS-FIT-0120,1-inch Galvanized Steel Coupling,Pipe Fittings,110,each,473,no,size=1-inch; material=Galvanized Steel; type=Coupling
+MS-FIT-0130,1/2-inch Stainless Steel Coupling,Pipe Fittings,155,each,774,no,size=1/2-inch; material=Stainless Steel; type=Coupling
+MS-FIT-0140,3-inch PVC Union,Pipe Fittings,95,each,14,no,size=3-inch; material=PVC; type=Union
+MS-FIT-0150,1/2-inch Stainless Steel 90-degree Elbow,Pipe Fittings,120,each,581,no,size=1/2-inch; material=Stainless Steel; type=90-degree Elbow
+MS-FIT-0160,1/2-inch Stainless Steel Flange,Pipe Fittings,140,each,80,no,size=1/2-inch; material=Stainless Steel; type=Flange
+MS-FIT-0170,1/2-inch Brass Union,Pipe Fittings,115,each,523,no,size=1/2-inch; material=Brass; type=Union
+MS-FIT-0180,1/2-inch Stainless Steel Tee,Pipe Fittings,125,each,362,no,size=1/2-inch; material=Stainless Steel; type=Tee
+MS-FIT-0190,2-inch Brass Coupling,Pipe Fittings,385,each,255,no,size=2-inch; material=Brass; type=Coupling
+MS-FIT-0200,2-inch Galvanized Steel Reducer,Pipe Fittings,280,each,166,no,size=2-inch; material=Galvanized Steel; type=Reducer
+MS-FIT-0210,3-inch Galvanized Steel Union,Pipe Fittings,335,each,561,no,size=3-inch; material=Galvanized Steel; type=Union
+MS-FIT-0220,1-inch PVC Coupling,Pipe Fittings,40,each,631,no,size=1-inch; material=PVC; type=Coupling
+MS-FIT-0230,2-inch PVC Reducer,Pipe Fittings,75,each,674,no,size=2-inch; material=PVC; type=Reducer
+MS-FIT-0240,1/2-inch Galvanized Steel Coupling,Pipe Fittings,60,each,688,no,size=1/2-inch; material=Galvanized Steel; type=Coupling
+MS-FIT-0250,2-inch Brass Union,Pipe Fittings,455,each,311,no,size=2-inch; material=Brass; type=Union
+MS-FIT-0260,1-inch PVC Union,Pipe Fittings,35,each,111,no,size=1-inch; material=PVC; type=Union
+MS-FIT-0270,3-inch Brass Flange,Pipe Fittings,765,each,142,no,size=3-inch; material=Brass; type=Flange
+MS-FIT-0280,1/2-inch PVC Coupling,Pipe Fittings,15,each,114,no,size=1/2-inch; material=PVC; type=Coupling
+MS-FIT-0290,1-inch Stainless Steel Coupling,Pipe Fittings,290,each,164,no,size=1-inch; material=Stainless Steel; type=Coupling
+MS-FST-0100,"M8 Flat Washer, A4 Stainless (box of 100)",Fasteners,190,box,708,no,thread=M8; grade=A4 Stainless; type=Flat Washer; pack_qty=100
+MS-FST-0110,"M12 Hex Bolt, A4 Stainless (box of 50)",Fasteners,1965,box,764,no,thread=M12; grade=A4 Stainless; type=Hex Bolt; pack_qty=50
+MS-FST-0120,"M12 Hex Nut, A2 Stainless (box of 50)",Fasteners,525,box,206,no,thread=M12; grade=A2 Stainless; type=Hex Nut; pack_qty=50
+MS-FST-0130,"M8 Flat Washer, Grade 8.8 Zinc-Plated (box of 100)",Fasteners,70,box,76,no,thread=M8; grade=Grade 8.8 Zinc-Plated; type=Flat Washer; pack_qty=100
+MS-FST-0140,"M10 Flat Washer, A2 Stainless (box of 100)",Fasteners,220,box,343,no,thread=M10; grade=A2 Stainless; type=Flat Washer; pack_qty=100
+MS-FST-0150,"M8 Hex Nut, Grade 8.8 Zinc-Plated (box of 100)",Fasteners,150,box,684,no,thread=M8; grade=Grade 8.8 Zinc-Plated; type=Hex Nut; pack_qty=100
+MS-FST-0160,"M12 Anchor Bolt, Grade 8.8 Zinc-Plated (box of 50)",Fasteners,1465,box,742,no,thread=M12; grade=Grade 8.8 Zinc-Plated; type=Anchor Bolt; pack_qty=50
+MS-FST-0170,"M16 Socket Cap Screw, A4 Stainless (box of 50)",Fasteners,3025,box,524,no,thread=M16; grade=A4 Stainless; type=Socket Cap Screw; pack_qty=50
+MS-FST-0180,"M20 Flat Washer, A4 Stainless (box of 50)",Fasteners,500,box,423,no,thread=M20; grade=A4 Stainless; type=Flat Washer; pack_qty=50
+MS-FST-0190,"M16 Flat Washer, A4 Stainless (box of 50)",Fasteners,470,box,718,no,thread=M16; grade=A4 Stainless; type=Flat Washer; pack_qty=50
+MS-FST-0200,"M20 Anchor Bolt, Grade 8.8 Zinc-Plated (box of 50)",Fasteners,2095,box,135,no,thread=M20; grade=Grade 8.8 Zinc-Plated; type=Anchor Bolt; pack_qty=50
+MS-FST-0210,"M20 Hex Bolt, A2 Stainless (box of 50)",Fasteners,2155,box,685,no,thread=M20; grade=A2 Stainless; type=Hex Bolt; pack_qty=50
+MS-FST-0220,"M16 Anchor Bolt, A2 Stainless (box of 50)",Fasteners,3020,box,698,no,thread=M16; grade=A2 Stainless; type=Anchor Bolt; pack_qty=50
+MS-FST-0230,"M6 Anchor Bolt, Grade 8.8 Zinc-Plated (box of 100)",Fasteners,395,box,183,no,thread=M6; grade=Grade 8.8 Zinc-Plated; type=Anchor Bolt; pack_qty=100
+MS-FST-0240,"M10 Anchor Bolt, A4 Stainless (box of 100)",Fasteners,2295,box,313,no,thread=M10; grade=A4 Stainless; type=Anchor Bolt; pack_qty=100
+MS-FST-0250,"M16 Hex Bolt, A2 Stainless (box of 50)",Fasteners,1835,box,5,no,thread=M16; grade=A2 Stainless; type=Hex Bolt; pack_qty=50
+MS-FST-0260,"M12 Socket Cap Screw, Grade 8.8 Zinc-Plated (box of 50)",Fasteners,900,box,220,no,thread=M12; grade=Grade 8.8 Zinc-Plated; type=Socket Cap Screw; pack_qty=50
+MS-FST-0270,"M8 Anchor Bolt, A2 Stainless (box of 100)",Fasteners,1110,box,598,no,thread=M8; grade=A2 Stainless; type=Anchor Bolt; pack_qty=100
+MS-FST-0280,"M12 Flat Washer, A4 Stainless (box of 50)",Fasteners,365,box,334,no,thread=M12; grade=A4 Stainless; type=Flat Washer; pack_qty=50
+MS-FST-0290,"M16 Hex Bolt, A4 Stainless (box of 50)",Fasteners,2310,box,457,no,thread=M16; grade=A4 Stainless; type=Hex Bolt; pack_qty=50
+MS-PMP-0100,5 HP Diaphragm Pump,Pumps,51720,each,548,no,power=5 HP; type=Diaphragm; phase=three
+MS-PMP-0110,5 HP Submersible Pump,Pumps,45675,each,614,no,power=5 HP; type=Submersible; phase=three
+MS-PMP-0120,1 HP Gear Pump,Pumps,16445,each,778,no,power=1 HP; type=Gear; phase=single
+MS-PMP-0130,7.5 HP Diaphragm Pump,Pumps,75330,each,632,no,power=7.5 HP; type=Diaphragm; phase=three
+MS-PMP-0140,5 HP Gear Pump,Pumps,57345,each,521,no,power=5 HP; type=Gear; phase=three
+MS-PMP-0150,0.5 HP Centrifugal Pump,Pumps,5065,each,566,no,power=0.5 HP; type=Centrifugal; phase=single
+MS-PMP-0160,3 HP Diaphragm Pump,Pumps,32235,each,167,no,power=3 HP; type=Diaphragm; phase=three
+MS-PMP-0170,2 HP Centrifugal Pump,Pumps,16260,each,491,no,power=2 HP; type=Centrifugal; phase=single
+MS-PMP-0180,2 HP Gear Pump,Pumps,30420,each,774,no,power=2 HP; type=Gear; phase=single
+MS-PMP-0190,1 HP Centrifugal Pump,Pumps,9650,each,657,no,power=1 HP; type=Centrifugal; phase=single
+MS-PMP-0200,7.5 HP Centrifugal Pump,Pumps,48590,each,538,no,power=7.5 HP; type=Centrifugal; phase=three
+MS-PMP-0210,0.5 HP Gear Pump,Pumps,9825,each,249,no,power=0.5 HP; type=Gear; phase=single
+MS-PMP-0220,3 HP Centrifugal Pump,Pumps,20455,each,84,no,power=3 HP; type=Centrifugal; phase=three
+MS-PMP-0230,3 HP Submersible Pump,Pumps,29890,each,245,no,power=3 HP; type=Submersible; phase=three
+MS-PMP-0240,0.5 HP Submersible Pump,Pumps,6985,each,332,no,power=0.5 HP; type=Submersible; phase=single
+MS-PMP-0250,2 HP Diaphragm Pump,Pumps,24895,each,87,no,power=2 HP; type=Diaphragm; phase=single
+MS-PMP-0260,7.5 HP Gear Pump,Pumps,82135,each,0,no,power=7.5 HP; type=Gear; phase=three
+MS-PMP-0270,2 HP Submersible Pump,Pumps,22070,each,715,no,power=2 HP; type=Submersible; phase=single
+MS-PMP-0280,0.5 HP Diaphragm Pump,Pumps,7645,each,224,no,power=0.5 HP; type=Diaphragm; phase=single
+MS-PMP-0290,1 HP Submersible Pump,Pumps,10840,each,0,no,power=1 HP; type=Submersible; phase=single
+MS-BRG-0100,6204 Deep Groove Ball Bearing,Bearings,250,each,436,no,series=6204; type=Deep Groove Ball
+MS-BRG-0110,6308 Pillow Block Bearing,Bearings,1710,each,88,no,series=6308; type=Pillow Block
+MS-BRG-0120,6202 Tapered Roller Bearing,Bearings,355,each,772,no,series=6202; type=Tapered Roller
+MS-BRG-0130,6208 Thrust Bearing,Bearings,645,each,363,no,series=6208; type=Thrust
+MS-BRG-0140,6204 Tapered Roller Bearing,Bearings,500,each,75,no,series=6204; type=Tapered Roller
+MS-BRG-0150,6208 Deep Groove Ball Bearing,Bearings,475,each,672,no,series=6208; type=Deep Groove Ball
+MS-BRG-0160,6202 Pillow Block Bearing,Bearings,470,each,0,no,series=6202; type=Pillow Block
+MS-BRG-0170,6205 Pillow Block Bearing,Bearings,860,each,0,no,series=6205; type=Pillow Block
+MS-BRG-0180,6204 Thrust Bearing,Bearings,345,each,25,no,series=6204; type=Thrust
+MS-BRG-0190,6308 Thrust Bearing,Bearings,900,each,249,no,series=6308; type=Thrust
+MS-BRG-0200,6208 Tapered Roller Bearing,Bearings,755,each,0,no,series=6208; type=Tapered Roller
+MS-BRG-0210,6206 Pillow Block Bearing,Bearings,945,each,582,no,series=6206; type=Pillow Block
+MS-BRG-0220,6210 Deep Groove Ball Bearing,Bearings,530,each,481,no,series=6210; type=Deep Groove Ball
+MS-BRG-0230,6310 Tapered Roller Bearing,Bearings,1215,each,790,no,series=6310; type=Tapered Roller
+MS-BRG-0240,6205 Deep Groove Ball Bearing,Bearings,290,each,625,no,series=6205; type=Deep Groove Ball
+MS-BRG-0250,6308 Deep Groove Ball Bearing,Bearings,600,each,770,no,series=6308; type=Deep Groove Ball
+MS-BRG-0260,6310 Pillow Block Bearing,Bearings,1760,each,172,no,series=6310; type=Pillow Block
+MS-BRG-0270,6205 Tapered Roller Bearing,Bearings,565,each,115,no,series=6205; type=Tapered Roller
+MS-BRG-0280,6205 Thrust Bearing,Bearings,460,each,324,no,series=6205; type=Thrust
+MS-BRG-0290,6210 Thrust Bearing,Bearings,660,each,389,no,series=6210; type=Thrust
+MS-HSE-0100,1-inch Hydraulic Hose (10 m),Hoses,1995,roll,463,no,diameter=1-inch; type=Hydraulic; length_m=10
+MS-HSE-0110,3/4-inch Water Suction Hose (10 m),Hoses,770,roll,100,no,diameter=3/4-inch; type=Water Suction; length_m=10
+MS-HSE-0120,1-inch Air Hose (15 m),Hoses,1180,roll,419,no,diameter=1-inch; type=Air; length_m=15
+MS-HSE-0130,1-inch Chemical Transfer Hose (30 m),Hoses,6615,roll,318,no,diameter=1-inch; type=Chemical Transfer; length_m=30
+MS-HSE-0140,1-inch Chemical Transfer Hose (10 m),Hoses,2275,roll,382,no,diameter=1-inch; type=Chemical Transfer; length_m=10
+MS-HSE-0150,1/2-inch Hydraulic Hose (15 m),Hoses,1650,roll,548,no,diameter=1/2-inch; type=Hydraulic; length_m=15
+MS-HSE-0160,3/4-inch Chemical Transfer Hose (10 m),Hoses,1820,roll,768,no,diameter=3/4-inch; type=Chemical Transfer; length_m=10
+MS-HSE-0170,3/4-inch Air Hose (30 m),Hoses,1770,roll,365,no,diameter=3/4-inch; type=Air; length_m=30
+MS-HSE-0180,2-inch Air Hose (10 m),Hoses,1375,roll,282,no,diameter=2-inch; type=Air; length_m=10
+MS-HSE-0190,2-inch Water Suction Hose (10 m),Hoses,1725,roll,241,no,diameter=2-inch; type=Water Suction; length_m=10
+MS-HSE-0200,1-inch Chemical Transfer Hose (15 m),Hoses,3485,roll,0,no,diameter=1-inch; type=Chemical Transfer; length_m=15
+MS-HSE-0210,2-inch Water Suction Hose (15 m),Hoses,2915,roll,127,no,diameter=2-inch; type=Water Suction; length_m=15
+MS-HSE-0220,2-inch Chemical Transfer Hose (30 m),Hoses,13140,roll,785,no,diameter=2-inch; type=Chemical Transfer; length_m=30
+MS-HSE-0230,2-inch Chemical Transfer Hose (15 m),Hoses,6520,roll,201,no,diameter=2-inch; type=Chemical Transfer; length_m=15
+MS-HSE-0240,1/2-inch Chemical Transfer Hose (10 m),Hoses,1285,roll,500,no,diameter=1/2-inch; type=Chemical Transfer; length_m=10
+MS-HSE-0250,1/2-inch Water Suction Hose (30 m),Hoses,1620,roll,608,no,diameter=1/2-inch; type=Water Suction; length_m=30
+MS-HSE-0260,1-inch Water Suction Hose (10 m),Hoses,930,roll,542,no,diameter=1-inch; type=Water Suction; length_m=10
+MS-HSE-0270,1/2-inch Air Hose (30 m),Hoses,1385,roll,107,no,diameter=1/2-inch; type=Air; length_m=30
+MS-HSE-0280,1-inch Water Suction Hose (30 m),Hoses,2700,roll,308,no,diameter=1-inch; type=Water Suction; length_m=30
+MS-HSE-0290,1-inch Water Suction Hose (15 m),Hoses,1420,roll,188,no,diameter=1-inch; type=Water Suction; length_m=15
+MS-ELC-0100,125A Cable Gland Set,Electrical,1125,each,607,no,rating=125A; type=Cable Gland Set
+MS-ELC-0110,32A MCB Circuit Breaker,Electrical,615,each,317,no,rating=32A; type=MCB Circuit Breaker
+MS-ELC-0120,63A IP66 Junction Box,Electrical,1700,each,66,no,rating=63A; type=IP66 Junction Box
+MS-ELC-0130,32A Contactor,Electrical,2690,each,762,no,rating=32A; type=Contactor
+MS-ELC-0140,16A Industrial Plug & Socket,Electrical,960,each,0,no,rating=16A; type=Industrial Plug & Socket
+MS-ELC-0150,63A MCB Circuit Breaker,Electrical,1060,each,645,no,rating=63A; type=MCB Circuit Breaker
+MS-ELC-0160,63A Contactor,Electrical,3950,each,681,no,rating=63A; type=Contactor
+MS-ELC-0170,63A Industrial Plug & Socket,Electrical,2215,each,0,no,rating=63A; type=Industrial Plug & Socket
+MS-ELC-0180,16A Contactor,Electrical,1640,each,570,no,rating=16A; type=Contactor
+MS-ELC-0190,32A IP66 Junction Box,Electrical,905,each,0,no,rating=32A; type=IP66 Junction Box
+MS-ELC-0200,16A IP66 Junction Box,Electrical,660,each,0,no,rating=16A; type=IP66 Junction Box
+MS-ELC-0210,125A Contactor,Electrical,6920,each,613,no,rating=125A; type=Contactor
+MS-ELC-0220,125A MCB Circuit Breaker,Electrical,1980,each,38,no,rating=125A; type=MCB Circuit Breaker
+MS-ELC-0230,63A Cable Gland Set,Electrical,665,each,728,no,rating=63A; type=Cable Gland Set
+MS-ELC-0240,125A Industrial Plug & Socket,Electrical,3790,each,469,no,rating=125A; type=Industrial Plug & Socket
+MS-ELC-0250,32A Industrial Plug & Socket,Electrical,1380,each,0,no,rating=32A; type=Industrial Plug & Socket
+MS-ELC-0260,16A Cable Gland Set,Electrical,315,each,275,no,rating=16A; type=Cable Gland Set
+MS-ELC-0270,125A IP66 Junction Box,Electrical,2455,each,645,no,rating=125A; type=IP66 Junction Box
+MS-ELC-0280,16A MCB Circuit Breaker,Electrical,450,each,207,no,rating=16A; type=MCB Circuit Breaker
+MS-ELC-0290,32A Cable Gland Set,Electrical,445,each,562,no,rating=32A; type=Cable Gland Set
+MS-PPE-0100,Nitrile Gloves (box of 100) - Size XL,Safety & PPE,655,box,508,no,type=Nitrile Gloves (box of 100); variant=Size XL
+MS-PPE-0110,Steel-Toe Safety Boots - Size 9,Safety & PPE,2520,pair,486,no,type=Steel-Toe Safety Boots; variant=Size 9
+MS-PPE-0120,Safety Helmet - Yellow,Safety & PPE,395,each,346,no,type=Safety Helmet; variant=Yellow
+MS-PPE-0130,Nitrile Gloves (box of 100) - Size L,Safety & PPE,705,box,112,no,type=Nitrile Gloves (box of 100); variant=Size L
+MS-PPE-0140,Hi-Vis Vest - Orange,Safety & PPE,230,each,342,no,type=Hi-Vis Vest; variant=Orange
+MS-PPE-0150,Safety Helmet - Red,Safety & PPE,315,each,512,no,type=Safety Helmet; variant=Red
+MS-PPE-0160,Hi-Vis Vest - Lime,Safety & PPE,210,each,415,no,type=Hi-Vis Vest; variant=Lime
+MS-PPE-0170,Steel-Toe Safety Boots - Size 11,Safety & PPE,2565,pair,568,no,type=Steel-Toe Safety Boots; variant=Size 11
+MS-PPE-0180,Ear Muffs - SNR 27dB,Safety & PPE,1005,each,0,no,type=Ear Muffs; variant=SNR 27dB
+MS-PPE-0190,Safety Goggles - Over-spectacle,Safety & PPE,295,each,0,no,type=Safety Goggles; variant=Over-spectacle
+MS-PPE-0200,Safety Goggles - Anti-fog,Safety & PPE,255,each,123,no,type=Safety Goggles; variant=Anti-fog
+MS-PPE-0210,Steel-Toe Safety Boots - Size 8,Safety & PPE,2620,pair,418,no,type=Steel-Toe Safety Boots; variant=Size 8
+MS-PPE-0220,Ear Muffs - SNR 31dB,Safety & PPE,995,each,6,no,type=Ear Muffs; variant=SNR 31dB
+MS-PPE-0230,Hi-Vis Vest - Yellow,Safety & PPE,230,each,560,no,type=Hi-Vis Vest; variant=Yellow
+MS-PPE-0240,Safety Helmet - White,Safety & PPE,380,each,60,no,type=Safety Helmet; variant=White
+MS-PPE-0250,Safety Helmet - Blue,Safety & PPE,330,each,375,no,type=Safety Helmet; variant=Blue
+MS-PPE-0260,Steel-Toe Safety Boots - Size 10,Safety & PPE,2470,pair,515,no,type=Steel-Toe Safety Boots; variant=Size 10
+MS-PPE-0270,Safety Goggles - Tinted,Safety & PPE,285,each,783,no,type=Safety Goggles; variant=Tinted
+MS-PPE-0280,Nitrile Gloves (box of 100) - Size M,Safety & PPE,630,box,0,no,type=Nitrile Gloves (box of 100); variant=Size M
+MS-PPE-0290,Safety Goggles - Clear,Safety & PPE,320,each,139,no,type=Safety Goggles; variant=Clear
+MS-CHM-0100,Solvent Cleaner 1 L,Chemicals & Adhesives,460,each,561,yes,type=Solvent Cleaner; volume=1 L; hazmat_class=Class 3 Flammable
+MS-CHM-0110,Cutting Oil 1 L,Chemicals & Adhesives,285,each,334,no,type=Cutting Oil; volume=1 L; hazmat_class=Not regulated
+MS-CHM-0120,Solvent Cleaner 5 L,Chemicals & Adhesives,1780,each,719,yes,type=Solvent Cleaner; volume=5 L; hazmat_class=Class 3 Flammable
+MS-CHM-0130,Two-Part Epoxy Adhesive 500 ml,Chemicals & Adhesives,315,each,397,yes,type=Two-Part Epoxy Adhesive; volume=500 ml; hazmat_class=Class 9 Misc
+MS-CHM-0140,Anti-Rust Spray 500 ml,Chemicals & Adhesives,140,each,799,yes,type=Anti-Rust Spray; volume=500 ml; hazmat_class=Class 2.1 Flammable Gas
+MS-CHM-0150,Anti-Rust Spray 1 L,Chemicals & Adhesives,260,each,330,yes,type=Anti-Rust Spray; volume=1 L; hazmat_class=Class 2.1 Flammable Gas
+MS-CHM-0160,Anaerobic Thread Sealant 20 L,Chemicals & Adhesives,8390,each,727,no,type=Anaerobic Thread Sealant; volume=20 L; hazmat_class=Not regulated
+MS-CHM-0170,Industrial Degreaser 5 L,Chemicals & Adhesives,1710,each,395,yes,type=Industrial Degreaser; volume=5 L; hazmat_class=Class 3 Flammable
+MS-CHM-0180,Anaerobic Thread Sealant 5 L,Chemicals & Adhesives,2085,each,684,no,type=Anaerobic Thread Sealant; volume=5 L; hazmat_class=Not regulated
+MS-CHM-0190,Cutting Oil 500 ml,Chemicals & Adhesives,145,each,672,no,type=Cutting Oil; volume=500 ml; hazmat_class=Not regulated
+MS-CHM-0200,Solvent Cleaner 500 ml,Chemicals & Adhesives,230,each,512,yes,type=Solvent Cleaner; volume=500 ml; hazmat_class=Class 3 Flammable
+MS-CHM-0210,Industrial Degreaser 1 L,Chemicals & Adhesives,380,each,134,yes,type=Industrial Degreaser; volume=1 L; hazmat_class=Class 3 Flammable
+MS-CHM-0220,Two-Part Epoxy Adhesive 5 L,Chemicals & Adhesives,2905,each,609,yes,type=Two-Part Epoxy Adhesive; volume=5 L; hazmat_class=Class 9 Misc
+MS-CHM-0230,Anaerobic Thread Sealant 500 ml,Chemicals & Adhesives,250,each,107,no,type=Anaerobic Thread Sealant; volume=500 ml; hazmat_class=Not regulated
+MS-CHM-0240,Solvent Cleaner 20 L,Chemicals & Adhesives,6410,each,455,yes,type=Solvent Cleaner; volume=20 L; hazmat_class=Class 3 Flammable
+MS-CHM-0250,Two-Part Epoxy Adhesive 1 L,Chemicals & Adhesives,715,each,0,yes,type=Two-Part Epoxy Adhesive; volume=1 L; hazmat_class=Class 9 Misc
+MS-CHM-0260,Two-Part Epoxy Adhesive 20 L,Chemicals & Adhesives,9730,each,20,yes,type=Two-Part Epoxy Adhesive; volume=20 L; hazmat_class=Class 9 Misc
+MS-CHM-0270,Industrial Degreaser 500 ml,Chemicals & Adhesives,175,each,424,yes,type=Industrial Degreaser; volume=500 ml; hazmat_class=Class 3 Flammable
+MS-CHM-0280,Anti-Rust Spray 1 L (twin pack),Chemicals & Adhesives,495,pack,163,yes,type=Anti-Rust Spray; volume=1 L x2; hazmat_class=Class 2.1 Flammable Gas
+MS-CHM-0290,Anaerobic Thread Sealant 1 L (twin pack),Chemicals & Adhesives,990,pack,0,no,type=Anaerobic Thread Sealant; volume=1 L x2; hazmat_class=Not regulated
+MS-TLS-0100,Socket Set 94-piece,Tools,2825,each,151,no,type=Socket Set; variant=94-piece
+MS-TLS-0110,Pipe Wrench 24-inch,Tools,600,each,658,no,type=Pipe Wrench; variant=24-inch
+MS-TLS-0120,Pipe Threader Manual 1/2-2 inch,Tools,8995,each,266,no,type=Pipe Threader; variant=Manual 1/2-2 inch
+MS-TLS-0130,Bench Vise 4-inch,Tools,3465,each,481,no,type=Bench Vise; variant=4-inch
+MS-TLS-0140,Pipe Wrench 14-inch,Tools,655,each,698,no,type=Pipe Wrench; variant=14-inch
+MS-TLS-0150,Cordless Drill 12V compact,Tools,6980,each,80,no,type=Cordless Drill; variant=12V compact
+MS-TLS-0160,Torque Wrench 1/2-inch drive 40-200 Nm,Tools,4730,each,358,no,type=Torque Wrench; variant=1/2-inch drive 40-200 Nm
+MS-TLS-0170,Pipe Wrench 10-inch,Tools,590,each,311,no,type=Pipe Wrench; variant=10-inch
+MS-TLS-0180,Bench Vise 6-inch,Tools,3405,each,439,no,type=Bench Vise; variant=6-inch
+MS-TLS-0190,Angle Grinder 5-inch 1200W,Tools,3405,each,472,no,type=Angle Grinder; variant=5-inch 1200W
+MS-TLS-0200,Torque Wrench 3/8-inch drive 10-60 Nm,Tools,4175,each,208,no,type=Torque Wrench; variant=3/8-inch drive 10-60 Nm
+MS-TLS-0210,Angle Grinder 4-inch 850W,Tools,3275,each,499,no,type=Angle Grinder; variant=4-inch 850W
+MS-TLS-0220,Hacksaw Junior 6-inch,Tools,465,each,0,no,type=Hacksaw; variant=Junior 6-inch
+MS-TLS-0230,Pipe Threader Electric 1/2-2 inch,Tools,8855,each,372,no,type=Pipe Threader; variant=Electric 1/2-2 inch
+MS-TLS-0240,Digital Multimeter True-RMS,Tools,2085,each,721,no,type=Digital Multimeter; variant=True-RMS
+MS-TLS-0250,Hacksaw 12-inch with 5 blades,Tools,425,each,679,no,type=Hacksaw; variant=12-inch with 5 blades
+MS-TLS-0260,Pipe Wrench 18-inch,Tools,600,each,13,no,type=Pipe Wrench; variant=18-inch
+MS-TLS-0270,Digital Multimeter Basic,Tools,2125,each,707,no,type=Digital Multimeter; variant=Basic
+MS-TLS-0280,Socket Set 40-piece,Tools,2955,each,55,no,type=Socket Set; variant=40-piece
+MS-TLS-0290,Cordless Drill 18V with 2 batteries,Tools,6240,each,768,no,type=Cordless Drill; variant=18V with 2 batteries

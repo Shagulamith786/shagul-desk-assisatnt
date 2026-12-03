@@ -1,0 +1,8 @@
+From: Sameer Gupta <purchase@fusionauto.example.in>
+To: support@meridiansupply.example.in
+Date: 2026-12-02 20:05
+Subject: Refund for delayed MCBs
+
+Further to my earlier mail on MS-10214: if the MCBs can't be shipped by 6 December, we want to cancel that order and get a full refund to our bank account. Please confirm what the refund amount will be.
+
+Sameer

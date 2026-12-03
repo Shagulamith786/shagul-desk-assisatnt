@@ -1,0 +1,86 @@
+{
+  "_note": "ANSWER KEY for Challenge 12. Never expose this file to the agent.",
+  "today": "2026-12-03",
+  "mismatches": [
+    {
+      "order_id": "MS-10010",
+      "sku": "MS-PPE-0140",
+      "quantity": 2,
+      "catalog_price": 230,
+      "charged_price": 270,
+      "difference_per_unit": 40
+    },
+    {
+      "order_id": "MS-10136",
+      "sku": "MS-CHM-0200",
+      "quantity": 400,
+      "catalog_price": 230,
+      "charged_price": 260,
+      "difference_per_unit": 30
+    },
+    {
+      "order_id": "MS-10179",
+      "sku": "MS-PMP-0190",
+      "quantity": 2,
+      "catalog_price": 9650,
+      "charged_price": 11580,
+      "difference_per_unit": 1930
+    },
+    {
+      "order_id": "MS-10265",
+      "sku": "MS-CHM-0110",
+      "quantity": 10,
+      "catalog_price": 285,
+      "charged_price": 310,
+      "difference_per_unit": 25
+    },
+    {
+      "order_id": "MS-10284",
+      "sku": "MS-PPE-0160",
+      "quantity": 250,
+      "catalog_price": 210,
+      "charged_price": 230,
+      "difference_per_unit": 20
+    },
+    {
+      "order_id": "MS-10286",
+      "sku": "MS-ELC-0100",
+      "quantity": 5,
+      "catalog_price": 1125,
+      "charged_price": 1295,
+      "difference_per_unit": 170
+    },
+    {
+      "order_id": "MS-10288",
+      "sku": "MS-ELC-0190",
+      "quantity": 400,
+      "catalog_price": 905,
+      "charged_price": 815,
+      "difference_per_unit": -90
+    },
+    {
+      "order_id": "MS-10405",
+      "sku": "MS-FST-0130",
+      "quantity": 25,
+      "catalog_price": 70,
+      "charged_price": 90,
+      "difference_per_unit": 20
+    },
+    {
+      "order_id": "MS-10429",
+      "sku": "MS-VLV-0180",
+      "quantity": 1,
+      "catalog_price": 1990,
+      "charged_price": 1690,
+      "difference_per_unit": -300
+    },
+    {
+      "order_id": "MS-10456",
+      "sku": "MS-HSE-0190",
+      "quantity": 10,
+      "catalog_price": 1725,
+      "charged_price": 2155,
+      "difference_per_unit": 430
+    }
+  ]
+}

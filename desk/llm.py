@@ -1,0 +1,92 @@
+"""One call to the model, with retries. Raw `ollama` SDK only (Challenges 1-7: no agent frameworks)."""
+
+from __future__ import annotations
+
+import os
+import time
+from dataclasses import dataclass
+
+import httpx
+import ollama
+
+from desk.config import settings
+
+SYSTEM_PROMPT = """You are Desk, the customer-operations assistant for Meridian Supply Co., \
+a B2B distributor of industrial supplies (valves, fittings, fasteners, pumps, bearings, hoses, \
+electrical, safety gear, chemicals and tools) in India.
+You help staff answer customer questions about orders, products and company policy.
+Be concise, professional and accurate."""
+
+RETRYABLE_STATUS = {408, 429, 500, 502, 503, 504}
+
+
+class LLMError(Exception):
+    """Raised when the model call fails for good (after retries, or a non-retryable error)."""
+
+
+@dataclass
+class Answer:
+    text: str
+    input_tokens: int
+    output_tokens: int
+    latency_s: float
+    attempts: int
+
+    @property
+    def cost_inr(self) -> float:
+        return (self.input_tokens * settings.input_cost_per_mtok
+                + self.output_tokens * settings.output_cost_per_mtok) / 1_000_000
+
+
+def _strip_thinking(text: str) -> str:
+    """qwen3 sometimes leaks its reasoning ending in </think> even with think=False."""
+    if "</think>" in text:
+        text = text.split("</think>", 1)[1]
+    return text.strip()
+
+
+def _call(client: ollama.Client, model: str, question: str, temperature: float | None) -> ollama.ChatResponse:
+    if os.getenv("DESK_SIMULATE_429") == "1":  # forced failure for testing the retry path
+        raise ollama.ResponseError("simulated rate limit", 429)
+    options = {"temperature": temperature} if temperature is not None else None
+    return client.chat(
+        model=model,
+        messages=[{"role": "system", "content": SYSTEM_PROMPT},
+                  {"role": "user", "content": question}],
+        think=False,
+        options=options,
+    )
+
+
+def ask(question: str, model: str | None = None, temperature: float | None = None,
+        log=print) -> Answer:
+    model = model or settings.model
+    client = ollama.Client(host=settings.ollama_host, timeout=settings.timeout_seconds)
+    start = time.perf_counter()
+
+    for attempt in range(1, settings.max_retries + 1):
+        try:
+            resp = _call(client, model, question, temperature)
+            return Answer(
+                text=_strip_thinking(resp.message.content or ""),
+                input_tokens=resp.prompt_eval_count or 0,
+                output_tokens=resp.eval_count or 0,
+                latency_s=time.perf_counter() - start,
+                attempts=attempt,
+            )
+        except ollama.ResponseError as e:
+            if e.status_code not in RETRYABLE_STATUS:
+                raise LLMError(f"model error {e.status_code}: {e.error}") from None
+            reason = f"HTTP {e.status_code} ({e.error})"
+        except (ConnectionError, httpx.ConnectError):
+            reason = f"cannot reach Ollama at {settings.ollama_host}"
+        except httpx.TimeoutException:
+            reason = f"timed out after {settings.timeout_seconds:.0f}s"
+
+        if attempt == settings.max_retries:
+            raise LLMError(f"gave up after {attempt} attempts: {reason}")
+        wait = 2 ** (attempt - 1)  # 1s, 2s, 4s ...
+        log(f"[retry] attempt {attempt} failed: {reason}. Retrying in {wait}s...")
+        time.sleep(wait)
+
+    raise LLMError("unreachable")

@@ -1,0 +1,17 @@
+From: Pooja Desai <purchase@narmadachemicals.example.in>
+To: orders@meridiansupply.example.in
+Date: 2026-11-26 14:30
+Subject: Bulk order - degreaser and gloves
+
+Dear Meridian,
+
+We would like to order:
+1. Industrial degreaser, 20 litre cans - 15 cans
+2. Nitrile gloves size M - 600 boxes
+3. Solvent cleaner 5 L - 20 nos
+
+Please apply the applicable bulk discount and send us a proforma invoice. We need it within the week if possible. Please ship by Safexpress as usual.
+
+Best regards,
+Pooja Desai
+Procurement, Narmada Chemicals

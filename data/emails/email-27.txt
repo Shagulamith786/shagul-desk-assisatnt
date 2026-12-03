@@ -1,0 +1,9 @@
+From: Arjun Bhatt <purchase@tirupatiplastics.example.in>
+To: orders@meridiansupply.example.in
+Date: 2026-11-28 12:30
+Subject: First order
+
+Hello, we are a new customer. We would like to order 10 boxes of M10 hex bolts (zinc plated) and 5 pipe wrenches (18 inch). Can we pay 30 days after delivery?
+
+Arjun Bhatt
+Tirupati Plastics

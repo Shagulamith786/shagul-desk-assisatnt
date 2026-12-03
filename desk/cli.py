@@ -1,0 +1,91 @@
+"""Desk command-line entry point.
+
+Commands: `desk doctor` (pre-setup), `desk ask` (Challenge 1).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sqlite3
+import sys
+import urllib.request
+
+from desk.config import DATA_DIR, settings
+
+
+def doctor() -> int:
+    ok = True
+
+    def check(label: str, passed: bool, hint: str = "") -> None:
+        nonlocal ok
+        ok &= passed
+        print(f"  [{'ok' if passed else 'FAIL'}] {label}" + (f"  -> {hint}" if hint and not passed else ""))
+
+    print("Python")
+    check(f"version {sys.version.split()[0]}", sys.version_info >= (3, 11), "use Python 3.11+")
+
+    print("Ollama")
+    try:
+        with urllib.request.urlopen(f"{settings.ollama_host}/api/tags", timeout=5) as r:
+            names = {m["name"] for m in json.load(r)["models"]}
+        check(f"server reachable at {settings.ollama_host}", True)
+        for m in (settings.model, settings.embed_model):
+            present = m in names or f"{m}:latest" in names
+            check(f"model {m} pulled", present, f"run: ollama pull {m}")
+    except OSError:
+        check(f"server reachable at {settings.ollama_host}", False, "start it: ollama serve (or open the Ollama app)")
+
+    print("Seed data")
+    check("data/catalog.csv", (DATA_DIR / "catalog.csv").exists(), "run: python scripts/generate_seed.py")
+    db = DATA_DIR / "orders.db"
+    if db.exists():
+        n = sqlite3.connect(db).execute("select count(*) from orders").fetchone()[0]
+        check(f"data/orders.db ({n} orders)", n > 0)
+    else:
+        check("data/orders.db", False, "run: python scripts/generate_seed.py")
+    check(f"data/policies ({len(list((DATA_DIR / 'policies').glob('*.md')))} docs)",
+          len(list((DATA_DIR / "policies").glob("*.md"))) >= 10)
+    check(f"data/emails ({len(list((DATA_DIR / 'emails').glob('*.txt')))} emails)",
+          len(list((DATA_DIR / "emails").glob("*.txt"))) >= 30)
+
+    print("\nAll good." if ok else "\nFix the FAIL items above.")
+    return 0 if ok else 1
+
+
+def ask_cmd(question: str, model: str | None, temperature: float | None) -> int:
+    from desk.llm import LLMError, ask
+
+    try:
+        a = ask(question, model=model, temperature=temperature, log=lambda m: print(m, file=sys.stderr))
+    except LLMError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(a.text)
+    print("\n" + "─" * 60)
+    print(f"model: {model or settings.model} | tokens: {a.input_tokens} in / {a.output_tokens} out"
+          f" | latency: {a.latency_s:.1f}s | cost: ₹{a.cost_inr:.4f}"
+          + (f" | attempts: {a.attempts}" if a.attempts > 1 else ""))
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="desk", description="Meridian Supply Co. customer-operations assistant")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("doctor", help="check environment, Ollama models and seed data")
+    p_ask = sub.add_parser("ask", help="ask Desk a single question (no memory)")
+    p_ask.add_argument("question")
+    p_ask.add_argument("--model", help=f"override DESK_MODEL (default {settings.model})")
+    p_ask.add_argument("--temperature", type=float, help="sampling temperature, e.g. 0 or 1")
+    args = parser.parse_args(argv)
+
+    if args.command == "ask":
+        return ask_cmd(args.question, args.model, args.temperature)
+
+    if args.command == "doctor":
+        return doctor()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

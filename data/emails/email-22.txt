@@ -1,0 +1,14 @@
+From: Ashok Verma <purchase@quantumelectricals.example.in>
+To: orders@meridiansupply.example.in
+Date: 2026-12-01 11:50
+Subject: Contactors + breakers
+
+Please quote:
+- 32A contactor - 25 nos
+- 125A contactor - 10 nos
+- 63A MCB - 100 nos
+
+Delivery to Nashik. Not urgent, sometime this month is fine.
+
+Ashok Verma
+Quantum Electricals
