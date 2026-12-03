@@ -90,3 +90,86 @@ def ask(question: str, model: str | None = None, temperature: float | None = Non
         time.sleep(wait)
 
     raise LLMError("unreachable")
+
+
+# --------------------------------------------------------------------------- Challenge 2: streaming
+
+@dataclass
+class StreamUsage:
+    input_tokens: int = 0
+    output_tokens: int = 0
+    latency_s: float = 0.0
+    first_token_s: float | None = None  # time until the first visible answer token
+
+
+_think_supported: dict[str, bool] = {}  # model -> does it accept think=True
+
+
+def stream_chat(messages: list[dict], on_token, on_thinking=None, model: str | None = None,
+                temperature: float | None = None, log=print) -> StreamUsage:
+    """Send the full message list and stream the reply.
+
+    on_token(text)    called for each piece of the visible answer
+    on_thinking(text) called for each piece of reasoning (models like qwen3), if given
+    Retries (with backoff) only happen before the first chunk arrives; a stream that
+    breaks halfway cannot be retried safely, because part of the answer is already on screen.
+    """
+    model = model or settings.model
+    client = ollama.Client(host=settings.ollama_host, timeout=settings.timeout_seconds)
+    options = {"num_ctx": settings.num_ctx}
+    if temperature is not None:
+        options["temperature"] = temperature
+
+    start = time.perf_counter()
+    usage = StreamUsage()
+
+    attempt = 0
+    while True:
+        attempt += 1
+        think = _think_supported.get(model, True)
+        try:
+            if os.getenv("DESK_SIMULATE_429") == "1":
+                raise ollama.ResponseError("simulated rate limit", 429)
+            stream = client.chat(model=model, messages=messages, stream=True,
+                                 think=True if think else None, options=options)
+            first = next(stream)  # the HTTP request actually happens here
+            break
+        except ollama.ResponseError as e:
+            if e.status_code == 400 and "think" in str(e.error).lower() and think:
+                _think_supported[model] = False  # model can't think: retry at once without it
+                attempt -= 1
+                continue
+            if e.status_code not in RETRYABLE_STATUS:
+                raise LLMError(f"model error {e.status_code}: {e.error}") from None
+            reason = f"HTTP {e.status_code} ({e.error})"
+        except (ConnectionError, httpx.ConnectError):
+            reason = f"cannot reach Ollama at {settings.ollama_host}"
+        except httpx.TimeoutException:
+            reason = f"timed out after {settings.timeout_seconds:.0f}s waiting for the first token"
+        if attempt >= settings.max_retries:
+            raise LLMError(f"gave up after {attempt} attempts: {reason}")
+        wait = 2 ** (attempt - 1)
+        log(f"[retry] attempt {attempt} failed: {reason}. Retrying in {wait}s...")
+        time.sleep(wait)
+
+    def handle(chunk) -> None:
+        msg = chunk.message
+        if msg.thinking and on_thinking:
+            on_thinking(msg.thinking)
+        if msg.content:
+            if usage.first_token_s is None:
+                usage.first_token_s = time.perf_counter() - start
+            on_token(msg.content)
+        if chunk.done:
+            usage.input_tokens = chunk.prompt_eval_count or 0
+            usage.output_tokens = chunk.eval_count or 0
+
+    try:
+        handle(first)
+        for chunk in stream:
+            handle(chunk)
+    except (ConnectionError, httpx.HTTPError) as e:
+        raise LLMError(f"stream interrupted: {e}") from None
+
+    usage.latency_s = time.perf_counter() - start
+    return usage

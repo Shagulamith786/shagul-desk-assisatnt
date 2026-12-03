@@ -28,8 +28,37 @@ Record what actually happened for each challenge's Break it experiments: the com
 - `think=False` does not stop qwen3:4b from reasoning. Output tokens (280-483) are far more than the visible answer needs, which explains much of the latency. The reasoning is stripped in `_strip_thinking`. Try `llama3.1:8b` for comparison.
 
 ## Ch02 - Conversation
-- [ ] Five emails -> order lines, three runs, compare formats
-- [ ] 40 turns, then ask about turn 2 (parked for Ch09)
+
+### Done when
+- [x] Memory: "My name is Ravi" → "What is my name?" → "Ravi" (the Ch01 failure is fixed)
+- [x] Follow-up: "Name three types of industrial valves" → "What is the second one used for?" → answered about ball valves (the 2nd in its list)
+- [x] Streams token by token; shows "thinking... (N chars)" while qwen3 reasons
+- [x] `/save test-ravi`, quit, new run, `/load test-ravi` → still remembered "Ravi"
+- Tokens per turn + running total shown. History sent grew 2 → 4 → 6 → 8 → 10 messages
+
+### Break it
+- [x] **Five emails (01, 05, 06, 11, 14) → "List the order lines", three fresh runs, `json.loads()` each**
+  - All 3 runs: `json.loads: FAILED (Expecting value at char 0)`, because the output is markdown prose with a preamble and a footnote
+  - Format drift between runs: numbered list (runs 1, 3) vs bullets (run 2); `SKU x 40` (runs 1, 3) vs `30 x item` (run 2)
+  - Content drift: email-11's pump quote was `x 3` in runs 1 and 3 but "No new order lines" in run 2
+  - Quantities in words stayed as words: the email says "a couple of the 1 HP gear pumps"; the runs gave "a few" (wrong), "A few" and "couple"
+  - Products described in words got no SKU ("2-inch brass valve", which matches 2 SKUs in the catalog). The 20 L degreaser, which doesn't exist in the catalog, was passed through without comment
+  - Slow: 150-216s per run, 986-1173 output tokens
+  - **Finding:** prose is fine for a human, useless for code. No stable field names, no stable format, no guarantee it parses. Ch03 needs schema-enforced output plus validation.
+- [x] **40 turns, then ask about turn 2** (parked for Ch09)
+  - Turn 1: "Hi, I'm Ravi". Turn 2: "PO reference is PO-7781-KX". Turns 3-39: one-sentence product questions. Turn 40: "What PO reference did I give you?"
+  - **Default window (3,000 tokens): it remembered** ("PO-7781-KX"). Short turns kept the whole history at about 1,785 tokens, so the window never slid.
+  - What did break: cost and speed grow with every turn, because the full history is resent each time
+    | turn | input tokens | first word |
+    |---|---|---|
+    | 1 | 197 | 30s |
+    | 20 | 991 | - |
+    | 39 | 1,732 | 151s |
+    Session total after 40 turns: **57,118 tokens**.
+  - **Rerun with a small window (`DESK_HISTORY_TOKENS=400`, 10 turns):** the window started dropping at turn 6
+    - "What PO reference did I give you?" → *"I don't have access to any purchase order references from this chat. **No PO number was provided** at the start of our conversation."* Turn 2 was dropped, so the model **forgot it and then stated something false with confidence**, instead of saying it may have lost earlier context.
+    - "What is my name?" → "Ravi". Turn 1 was **pinned** (stretch goal), so it survived.
+  - **Finding:** a sliding window forgets silently, and the model can't tell "never said" from "dropped". Resending everything is no better: it gets slower and more expensive every turn. Ch09 (compaction, memory) addresses both.
 
 ## Ch03 - Structured outputs
 - [ ] Count invented SKUs for products described in words

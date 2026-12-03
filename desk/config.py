@@ -23,6 +23,11 @@ class Settings:
     max_retries: int = int(os.getenv("DESK_MAX_RETRIES", "3"))
     input_cost_per_mtok: float = float(os.getenv("DESK_INPUT_COST_PER_MTOK", "0"))
     output_cost_per_mtok: float = float(os.getenv("DESK_OUTPUT_COST_PER_MTOK", "0"))
+    # Challenge 2: conversation
+    num_ctx: int = int(os.getenv("DESK_NUM_CTX", "8192"))                  # model context window we ask Ollama for
+    history_token_limit: int = int(os.getenv("DESK_HISTORY_TOKENS", "3000"))  # sliding-window budget for history
+    pin_first_message: bool = os.getenv("DESK_PIN_FIRST", "1") == "1"      # stretch: keep first user message
+    sessions_dir: Path = ROOT / "sessions"
 
 
 settings = Settings()

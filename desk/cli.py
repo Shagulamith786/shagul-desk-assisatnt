@@ -1,6 +1,6 @@
 """Desk command-line entry point.
 
-Commands: `desk doctor` (pre-setup), `desk ask` (Challenge 1).
+Commands: `desk doctor` (pre-setup), `desk ask` (Challenge 1), `desk chat` (Challenge 2).
 """
 
 from __future__ import annotations
@@ -77,7 +77,16 @@ def main(argv: list[str] | None = None) -> int:
     p_ask.add_argument("question")
     p_ask.add_argument("--model", help=f"override DESK_MODEL (default {settings.model})")
     p_ask.add_argument("--temperature", type=float, help="sampling temperature, e.g. 0 or 1")
+    p_chat = sub.add_parser("chat", help="interactive conversation with memory and streaming")
+    p_chat.add_argument("--model", help=f"override DESK_MODEL (default {settings.model})")
+    p_chat.add_argument("--temperature", type=float, help="sampling temperature")
+    p_chat.add_argument("--show-thinking", action="store_true", help="print the model's reasoning (dimmed)")
+    p_chat.add_argument("--load", metavar="NAME", help="start from a saved session")
     args = parser.parse_args(argv)
+
+    if args.command == "chat":
+        from desk.chat import run_chat
+        return run_chat(args.model, args.temperature, args.show_thinking, args.load)
 
     if args.command == "ask":
         return ask_cmd(args.question, args.model, args.temperature)
