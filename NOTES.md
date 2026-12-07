@@ -219,9 +219,20 @@ Subset columns are recall@5. Runtime for all six pipelines: 95 s.
 - [x] Contradictory-policy question answered from the newer document. "How long do I have to return an opened item, and is there a restocking fee?" → all five `returns-policy-2024.md` chunks dropped as superseded; top 2 = `returns-policy-2025.md#2` (0.97) and `#3` (0.94); answer: *"You have 30 days to return an opened item if it is unused and in resellable condition with original packaging [returns-policy-2025.md#2]. A 10% restocking fee applies to opened items, but this fee is waived if you choose..."* (120 s). In Ch04 the same kind of question got "15 days" from the 2024 policy. Whether the answer explicitly says the 2025 policy supersedes 2024 is being re-checked (my first run truncated the output).
 
 ### Break it
-- [ ] "Where is order MS-10422 right now?" (running, results to follow)
-- [ ] "What is a 12% bulk discount on 340 units at ₹1,875 each?" (correct: 340 × 1,875 = ₹6,37,500; 12% off = ₹5,61,000)
-- [ ] "Cancel that order."
+- [x] **"Where is order MS-10422 right now?"**
+  - The reranker scored **every** candidate 0.000: two cancellation-policy sections, two random catalog rows, nothing relevant. The answer was "not in the documents" (208 s).
+  - Correct, and that's the point: MS-10422 is in `orders.db` (shipped via Delhivery, due 2026-12-04), which no index covers. Order status changes every minute; indexing it as text would be stale at once.
+  - **Finding:** RAG reads static documents. Live data needs a function the model can call (`get_order`) → Ch06.
+- [x] **"What is a 12% bulk discount on 340 units at ₹1,875 each?"**
+  - Retrieval: `bulk-pricing.md#1` (the tier table) at rank 1.
+  - Answer: *"The 12% bulk discount does not apply to 340 units as they fall under the 8% tier (250-499 units) [bulk-pricing.md#1]."* (275 s, 1,592 output tokens)
+  - The policy reading is right (340 is in the 8% tier), but it **never did the arithmetic**: no gross amount (340 × 1,875 = ₹6,37,500), no 12% figure (₹5,61,000) and no 8% figure (₹5,86,500). The question asked for a number and got a policy objection.
+  - **Finding:** retrieval supplies facts, not computation, and a 4B model asked to do sums over 1,500 tokens of context avoids them. Arithmetic should go through a `calculate` tool → Ch06.
+- [x] **"Cancel that order."**
+  - Retrieval was excellent: the four `order-cancellation.md` sections at 0.993–0.998 (who may cancel, after dispatch, before dispatch, amendments).
+  - The model then **timed out 3 × 300 s** generating the answer. Even had it answered, the best it could do is *quote* the cancellation rules: there is no "that order" (no order ID, no memory of one in a one-shot `ask`), no way to look up its status, and no way to cancel anything.
+  - **Finding:** RAG can only talk. Acting on the world (cancel, refund, email) needs tools with side effects, and permissions around them → Ch06, then Ch10/11.
+- Not run: LLM-judged faithfulness. It is implemented (`desk rag-eval --faithfulness N`), but at ~2-5 min per answer on this CPU, plus the judge call, 20 questions is about 2 hours. Pending.
 
 ## Ch06 - Tool calling
 - [ ] Apex delayed-orders task
