@@ -1,7 +1,7 @@
 """Desk command-line entry point.
 
 Commands: `desk doctor` (pre-setup), `desk ask` (Challenge 1), `desk chat` (Challenge 2),
-`desk extract` and `desk accuracy` (Challenge 3).
+`desk extract` and `desk accuracy` (Challenge 3), `desk ingest` and RAG in `desk ask` / `desk chat` (Challenge 4).
 """
 
 from __future__ import annotations
@@ -55,19 +55,64 @@ def doctor() -> int:
     return 0 if ok else 1
 
 
-def ask_cmd(question: str, model: str | None, temperature: float | None) -> int:
-    from desk.llm import LLMError, ask
+def _footer(model: str | None, a) -> str:
+    return (f"model: {model or settings.model} | tokens: {a.input_tokens} in / {a.output_tokens} out"
+            f" | latency: {a.latency_s:.1f}s | cost: ₹{a.cost_inr:.4f}"
+            + (f" | attempts: {a.attempts}" if a.attempts > 1 else ""))
 
+
+def ask_cmd(question: str, model: str | None, temperature: float | None,
+            no_rag: bool = False, debug: bool = False, k: int | None = None) -> int:
+    from desk.llm import LLMError, ask, complete
+    log = lambda m: print(m, file=sys.stderr)
+
+    if no_rag:  # Challenge 1 behaviour: the model alone
+        try:
+            a = ask(question, model=model, temperature=temperature, log=log)
+        except LLMError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        print(a.text)
+        print("\n" + "─" * 60)
+        print(_footer(model, a))
+        return 0
+
+    from desk import rag
     try:
-        a = ask(question, model=model, temperature=temperature, log=lambda m: print(m, file=sys.stderr))
+        store = rag.Store()
+    except FileNotFoundError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    hits = store.search(question, k or settings.top_k)
+    if debug:
+        print(f"retrieved top {len(hits)} (cosine similarity):\n{rag.format_hits(hits)}\n", file=sys.stderr)
+    messages = [{"role": "system", "content": rag.RAG_SYSTEM_PROMPT},
+                {"role": "user", "content": rag.rag_user_message(question, hits)}]
+    try:
+        a = complete(messages, model=model, temperature=0 if temperature is None else temperature,
+                     log=log)  # long timeout: ~1,600 prompt tokens + qwen3 reasoning on CPU
     except LLMError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     print(a.text)
     print("\n" + "─" * 60)
-    print(f"model: {model or settings.model} | tokens: {a.input_tokens} in / {a.output_tokens} out"
-          f" | latency: {a.latency_s:.1f}s | cost: ₹{a.cost_inr:.4f}"
-          + (f" | attempts: {a.attempts}" if a.attempts > 1 else ""))
+    print("sources: " + ", ".join(f"{h.chunk.id} ({h.score:.2f})" for h in hits))
+    for problem in rag.check_citations(a.text, hits):
+        print(f"warning: {problem}")
+    print(_footer(model, a))
+    return 0
+
+
+def ingest_cmd() -> int:
+    from desk import rag
+    try:
+        s = rag.ingest(log=lambda m: print(m, file=sys.stderr))
+    except Exception as e:  # Ollama down, embed model missing...
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(f"ingested {s['files']} files -> {s['chunks']} chunks "
+          f"(added {s['added']}, updated {s['updated']}, unchanged {s['unchanged']}, removed {s['removed']}); "
+          f"index holds {s['index_size']} vectors")
     return 0
 
 
@@ -79,11 +124,17 @@ def main(argv: list[str] | None = None) -> int:
     p_ask.add_argument("question")
     p_ask.add_argument("--model", help=f"override DESK_MODEL (default {settings.model})")
     p_ask.add_argument("--temperature", type=float, help="sampling temperature, e.g. 0 or 1")
+    p_ask.add_argument("--debug", action="store_true", help="print retrieved chunks and similarity scores")
+    p_ask.add_argument("-k", type=int, help=f"chunks to retrieve (default {settings.top_k})")
+    p_ask.add_argument("--no-rag", action="store_true", help="Challenge 1 behaviour: no retrieval")
+    sub.add_parser("ingest", help="chunk, embed and index policies/ (idempotent)")
     p_chat = sub.add_parser("chat", help="interactive conversation with memory and streaming")
     p_chat.add_argument("--model", help=f"override DESK_MODEL (default {settings.model})")
     p_chat.add_argument("--temperature", type=float, help="sampling temperature")
     p_chat.add_argument("--show-thinking", action="store_true", help="print the model's reasoning (dimmed)")
     p_chat.add_argument("--load", metavar="NAME", help="start from a saved session")
+    p_chat.add_argument("--no-rag", action="store_true", help="Challenge 2 behaviour: no retrieval")
+    p_chat.add_argument("--debug", action="store_true", help="print retrieved chunks each turn")
     p_ext = sub.add_parser("extract", help="extract OrderRequest JSON from the customer emails")
     p_ext.add_argument("emails", nargs="*", help="email numbers to run, e.g. 5 11 (default: all 30)")
     p_ext.add_argument("--model", help=f"override DESK_MODEL (default {settings.model})")
@@ -103,10 +154,14 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "chat":
         from desk.chat import run_chat
-        return run_chat(args.model, args.temperature, args.show_thinking, args.load)
+        return run_chat(args.model, args.temperature, args.show_thinking, args.load,
+                        rag=not args.no_rag, debug=args.debug)
 
     if args.command == "ask":
-        return ask_cmd(args.question, args.model, args.temperature)
+        return ask_cmd(args.question, args.model, args.temperature, args.no_rag, args.debug, args.k)
+
+    if args.command == "ingest":
+        return ingest_cmd()
 
     if args.command == "doctor":
         return doctor()

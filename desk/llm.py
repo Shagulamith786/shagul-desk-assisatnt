@@ -58,7 +58,7 @@ def _call(client: ollama.Client, model: str, question: str, temperature: float |
     )
 
 
-def _with_retries(call, log=print):
+def _with_retries(call, log=print, timeout: float | None = None):
     """Run call() with exponential backoff on retryable errors (429/5xx, connection, timeout)."""
     for attempt in range(1, settings.max_retries + 1):
         try:
@@ -70,7 +70,7 @@ def _with_retries(call, log=print):
         except (ConnectionError, httpx.ConnectError):
             reason = f"cannot reach Ollama at {settings.ollama_host}"
         except httpx.TimeoutException:
-            reason = f"timed out after {settings.timeout_seconds:.0f}s"
+            reason = f"timed out after {timeout or settings.timeout_seconds:.0f}s"
 
         if attempt == settings.max_retries:
             raise LLMError(f"gave up after {attempt} attempts: {reason}")
@@ -97,14 +97,13 @@ def ask(question: str, model: str | None = None, temperature: float | None = Non
 
 # --------------------------------------------------------------------------- Challenge 3: structured output
 
-def chat_json(messages: list[dict], schema: dict, model: str | None = None,
-              temperature: float | None = 0, log=print) -> Answer:
-    """One non-streaming call whose output is constrained to `schema` (Ollama's JSON-schema mode).
-
-    The reply text is the raw JSON string; validating it is the caller's job.
-    """
+def complete(messages: list[dict], model: str | None = None, temperature: float | None = 0,
+             format: dict | None = None, timeout: float | None = None, log=print) -> Answer:
+    """One non-streaming call with a full message list. With `format`, output is constrained to that
+    JSON schema (Ollama's JSON-schema mode) and the reply text is the raw JSON string."""
     model = model or settings.model
-    client = ollama.Client(host=settings.ollama_host, timeout=settings.extract_timeout_seconds)
+    timeout = timeout or settings.extract_timeout_seconds
+    client = ollama.Client(host=settings.ollama_host, timeout=timeout)
     options = {"num_ctx": settings.num_ctx}
     if temperature is not None:
         options["temperature"] = temperature
@@ -112,10 +111,10 @@ def chat_json(messages: list[dict], schema: dict, model: str | None = None,
     def call():
         if os.getenv("DESK_SIMULATE_429") == "1":
             raise ollama.ResponseError("simulated rate limit", 429)
-        return client.chat(model=model, messages=messages, format=schema, think=False, options=options)
+        return client.chat(model=model, messages=messages, format=format, think=False, options=options)
 
     start = time.perf_counter()
-    resp, attempts = _with_retries(call, log)
+    resp, attempts = _with_retries(call, log, timeout)
     return Answer(
         text=_strip_thinking(resp.message.content or ""),
         input_tokens=resp.prompt_eval_count or 0,
@@ -123,6 +122,12 @@ def chat_json(messages: list[dict], schema: dict, model: str | None = None,
         latency_s=time.perf_counter() - start,
         attempts=attempts,
     )
+
+
+def chat_json(messages: list[dict], schema: dict, model: str | None = None,
+              temperature: float | None = 0, log=print) -> Answer:
+    """Challenge 3: a call whose output is constrained to `schema`. Validating it is the caller's job."""
+    return complete(messages, model, temperature, format=schema, log=log)
 
 
 # --------------------------------------------------------------------------- Challenge 2: streaming

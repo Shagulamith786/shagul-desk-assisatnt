@@ -124,11 +124,55 @@ Emails fully correct: 2/15. "A couple of the 1 HP gear pumps" → 2 and "about t
   - **Finding:** the model cannot answer policy questions, because the policies are not in its context. It needs retrieval plus citations so that each claim can be checked → Ch04.
 
 ## Ch04 - Naive RAG
-- [ ] Exact SKU search `MS-VLV-0200`
-- [ ] Answer that lives in a table
-- [ ] Contradicting policies
-- [ ] "what about for bulk?"
-- [ ] Retrieval quality as a number?
+
+Commands: `desk ingest`, then `desk ask [--debug] "..."` and `desk chat [--debug]`. Embeddings: nomic-embed-text (with `search_document:` / `search_query:` prefixes). Store: **FAISS** `IndexFlatIP` over L2-normalised vectors (cosine similarity) in `vectorstore/`. Chroma would not install on this Intel Mac: its `bcrypt` dependency failed to build.
+
+### Design
+- Chunking: fixed size, about 500 tokens (2,000 characters at ~4 characters per token) with 50 tokens of overlap, snapped to whitespace. Nothing else is respected: no headings, tables or sections.
+- Chunk ID `<file>#<n>` (1-based) doubles as the citation: `[warranty.md#1]`.
+- Idempotent ingest: the index is rebuilt from the current files on every run, so a chunk ID can't appear twice. Embeddings are cached by content hash.
+- Answer prompt: answer ONLY from the passages, cite every factual sentence, otherwise reply exactly `not in the documents`. Temperature 0.
+- After every answer, `check_citations` warns if there is no citation or a citation points to a chunk that wasn't retrieved.
+- Chat: retrieval runs on each user message exactly as typed. The passages go only into the copy sent to the model; the saved history keeps the plain question.
+
+### Done when
+- [x] **Policy questions answered with correct citations**
+  - "Warranty period for pumps?" → "18 months [warranty.md#1]" ✓ (warranty table: Pumps | 18 months)
+  - "Courier for hazardous goods, can they go by air?" → "Safexpress and Gati... cannot be shipped by air [hazardous-goods.md#1]" ✓
+  - "Discount for 340 units, approval?" → "8%, no approval [bulk-pricing.md#1]" ✓
+  - "Longest transit time?" → "Gati, 6 business days [shipping-and-delivery.md#1]" ✓
+- [x] **Out of scope → `not in the documents`:** "capital of France" (top score 0.47) and "free lunch for visiting customers" (0.64)
+- [x] **Idempotent ingest:** 1st run added 13 chunks; 2nd run 0 added / 13 unchanged, index still 13 vectors. Editing `warranty.md` gave 1 updated, 12 unchanged, still 13 vectors (no duplicate).
+- [x] Stretch: `--debug` prints the retrieved chunks with similarity scores
+
+### Observations
+- **500-token chunks ≈ whole documents here.** The 12 policies are 0.9–2 KB each, so they became 13 chunks: 11 documents fit in one chunk, and `shipping-and-delivery.md` split into #1 plus a 230-character tail #2 (sections 4.4–5.1). Citations like `[returns.md#3]` never occur, and top-4 already returns 31% of everything indexed.
+- **Slow:** every question carries ~1,300–1,700 prompt tokens. Answers took 65–250s; qwen3 still writes 400–1,800 hidden reasoning tokens with `think=False`. The default 120s timeout failed, so RAG calls now use 300s. One call needed a retry and took 592s in total.
+- The hazmat answer was right, but `hazardous-goods.md` ranked only **4th** (0.676), behind shipping, damaged-goods and the 2024 returns policy. With top-3 it would have been missed.
+- Bug found and fixed: the retry message always said "timed out after 120s", whatever timeout was in use.
+
+### Break it
+- [x] **Exact SKU `MS-VLV-0200`**
+  - The top hits are `customer-communication.md` (0.53), `data-privacy.md`, `damaged-goods-claims.md`, `warranty.md`, i.e. unrelated documents with almost identical scores. Embeddings carry no meaning for an ID string.
+  - Answer: "not in the documents" (correct: the catalog isn't indexed). "Price and stock of MS-VLV-0200?" also gave "not in the documents".
+  - **Finding:** dense retrieval can't do exact identifier lookup, and nothing indexes the catalog. Needs keyword (BM25) search and a catalog index → Ch05.
+- [x] **Answer in a table**
+  - With the default chunks, tables were *not* cut, because each document fits in one chunk. "340 units" → 8%, no approval ✓; "longest transit" → Gati ✓.
+  - Rerun with `DESK_CHUNK_TOKENS=100` (47 chunks): the bulk-pricing table was **split mid-row** (`| 100 - 249 | 5% |` ends chunk #1). Chunk #2 starts with `- 99 | 3% | None |` and has **lost the header row** (`Quantity per line | Discount | Approval needed`) as well as the document title and effective date. "600 units?" → "12%, Sales manager [bulk-pricing.md#2]" was still right, but only because both halves ranked in the top 2 (0.735 / 0.733).
+  - **Finding:** fixed-size chunking ignores structure. Whether a table stays whole depends on document length, not design. Needs structure-aware chunking that keeps tables whole and adds a context header to each chunk → Ch05.
+- [x] **Contradicting policies** (2024: opened items 15 days, 15% fee; 2025: 30 days, 10% fee)
+  - `desk ask "What is the return window and restocking fee for opened items?"` gave 2025 #1 (0.735) and 2024 #2 (0.733), and the answer was "30 days, 10% [returns-policy-2025.md#1]". Right, but a margin of **0.002**, and it never mentioned the conflict.
+  - Chat: "How long do I have to return an opened item?" gave **2024 #1 (0.732)** and 2025 #2 (0.710), and the answer was **"You have 15 days... [returns-policy-2024.md#1]"**: wrong, from the outdated policy, and properly cited. The citation makes the wrong answer *look* more trustworthy.
+  - **Finding:** retrieval has no notion of effective dates or superseded documents; which policy wins depends on how the question is worded. Needs metadata (effective date) filtering, and the answer must say which document it used and why → Ch05.
+- [x] **Vague follow-up in chat: "what about for bulk?"** (after the returns question)
+  - Retrieved for the literal text `'what about for bulk?'`: bulk-pricing #1 (0.70), shipping #1, shipping #2, refunds. **Neither returns policy was retrieved**, so the conversation topic was lost.
+  - Answer: "not in the documents". As it happens, that is correct (neither returns policy mentions bulk), but only by luck: the search never looked at the returns policies. Had there been a bulk-returns clause, it would have been missed.
+  - **Finding:** the follow-up is embedded without the chat history, so the search query means nothing on its own. Needs query rewriting (history + follow-up → standalone query) → Ch05.
+- [x] **How good is retrieval, as a number?**
+  - Honest answer before this experiment: **unknown**. Nothing measured it.
+  - Quick spot check (`python scripts/ch04_retrieval_spotcheck.py`, 14 hand-written questions, document level): **hit@1 0.71, hit@4 1.00, MRR@4 0.86**
+  - hit@4 = 1.00 means little: top-4 of 13 chunks is almost a third of everything indexed. The misses at rank 1 are telling: "return an opened item" → 2024 policy; "new customer pay 30 days after delivery" → shipping; "cancel after shipped" → shipping; "share order history" → customer-communication.
+  - **Finding:** 14 questions written by the same person who built the system is a smoke test, not a metric. Ch05 needs a proper golden set mapped to chunks, plus recall@5 and MRR, and a re-measure after every change.
 
 ## Ch05 - Advanced RAG
 - [ ] "Where is order MS-10422 right now?"

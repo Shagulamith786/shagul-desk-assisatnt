@@ -32,6 +32,11 @@ class Settings:
     extract_timeout_seconds: float = float(os.getenv("DESK_EXTRACT_TIMEOUT_SECONDS", "300"))
     max_repairs: int = int(os.getenv("DESK_MAX_REPAIRS", "2"))
     results_dir: Path = ROOT / "results"
+    # Challenge 4: naive RAG
+    chunk_tokens: int = int(os.getenv("DESK_CHUNK_TOKENS", "500"))
+    chunk_overlap: int = int(os.getenv("DESK_CHUNK_OVERLAP", "50"))
+    top_k: int = int(os.getenv("DESK_TOP_K", "4"))
+    vector_dir: Path = ROOT / "vectorstore"
 
 
 settings = Settings()

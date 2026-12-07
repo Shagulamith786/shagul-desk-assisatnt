@@ -1,4 +1,4 @@
-"""Challenge 2: interactive chat.
+"""Challenge 2: interactive chat (Challenge 4 adds naive RAG on every turn).
 
 "Memory" here is nothing more than a list of messages that we resend, in full, every turn.
 When it grows past a token budget, the oldest turns are dropped (sliding window).
@@ -26,6 +26,19 @@ Rules:
 - You do NOT have access to Meridian's order database, catalog, stock levels or policy documents. \
 If a question needs them, say that you don't have that information instead of inventing order \
 details, SKUs, prices or policy terms.
+- Use the earlier conversation to resolve follow-up questions such as "the second one"."""
+
+CHAT_RAG_SYSTEM_PROMPT = """You are Desk, the customer-operations assistant for Meridian Supply Co., \
+a B2B distributor of industrial supplies in India. You help Meridian staff with customer questions.
+
+Tone: professional, warm and concise.
+
+Each user message comes with context passages retrieved from Meridian's policy documents.
+Rules:
+- Answer questions about Meridian using ONLY those passages. End every factual sentence with the \
+citation of its passage in square brackets, exactly as given, e.g. [warranty.md#1].
+- If the passages do not contain the answer, say exactly: not in the documents
+- Do not guess numbers, dates, fees, SKUs, order details or contact details.
 - Use the earlier conversation to resolve follow-up questions such as "the second one"."""
 
 HELP = """Commands:
@@ -83,11 +96,12 @@ def apply_window(messages: list[dict], limit: int, pin_first: bool) -> tuple[lis
 # --------------------------------------------------------------------------- sessions
 
 class Session:
-    def __init__(self) -> None:
+    def __init__(self, system_prompt: str = CHAT_SYSTEM_PROMPT) -> None:
+        self.system_prompt = system_prompt
         self.reset()
 
     def reset(self) -> None:
-        self.messages: list[dict] = [{"role": "system", "content": CHAT_SYSTEM_PROMPT}]
+        self.messages: list[dict] = [{"role": "system", "content": self.system_prompt}]
         self.turns = 0
         self.total_in = 0
         self.total_out = 0
@@ -157,12 +171,22 @@ def _handle_command(line: str, session: Session) -> bool:
 
 
 def _chat_turn(session: Session, user_text: str, model: str | None, temperature: float | None,
-               show_thinking: bool) -> None:
+               show_thinking: bool, store=None, debug: bool = False) -> None:
     session.messages.append({"role": "user", "content": user_text})
     to_send, dropped = apply_window(session.messages, settings.history_token_limit, settings.pin_first_message)
     if dropped:
         print(f"{DIM}[window] history over ~{settings.history_token_limit} tokens: "
               f"dropped {dropped} oldest message(s) from this request{RESET}")
+
+    hits = []
+    if store is not None:
+        # Naive RAG (Ch04): search with the message exactly as typed, no history, no rewriting.
+        # The passages go only into the copy we send; the saved history keeps the plain question.
+        from desk import rag
+        hits = store.search(user_text, settings.top_k)
+        to_send = to_send[:-1] + [{"role": "user", "content": rag.rag_user_message(user_text, hits)}]
+        if debug:
+            print(f"{DIM}[retrieved for {user_text!r}]\n{rag.format_hits(hits)}{RESET}")
 
     reply: list[str] = []
     state = {"thinking_chars": 0, "answer_started": False}
@@ -198,7 +222,13 @@ def _chat_turn(session: Session, user_text: str, model: str | None, temperature:
         print("\n[interrupted: this turn was discarded]")
         return
 
-    session.messages.append({"role": "assistant", "content": "".join(reply).strip()})
+    answer = "".join(reply).strip()
+    session.messages.append({"role": "assistant", "content": answer})
+    if store is not None:
+        from desk import rag
+        print(f"\n{DIM}[sources: {', '.join(f'{h.chunk.id} ({h.score:.2f})' for h in hits)}]{RESET}", end="")
+        for problem in rag.check_citations(answer, hits):
+            print(f"\n{DIM}[warning: {problem}]{RESET}", end="")
     session.turns += 1
     session.total_in += usage.input_tokens
     session.total_out += usage.output_tokens
@@ -209,9 +239,17 @@ def _chat_turn(session: Session, user_text: str, model: str | None, temperature:
 
 
 def run_chat(model: str | None = None, temperature: float | None = None, show_thinking: bool = False,
-             load: str | None = None) -> int:
-    session = Session()
-    print(f"Desk chat - model {model or settings.model}. Type /help for commands, /exit to quit.")
+             load: str | None = None, rag: bool = True, debug: bool = False) -> int:
+    store = None
+    if rag:
+        from desk.rag import Store
+        try:
+            store = Store()
+        except FileNotFoundError:
+            print("[no policy index found - run `desk ingest`; chatting without retrieval]")
+    session = Session(CHAT_RAG_SYSTEM_PROMPT if store else CHAT_SYSTEM_PROMPT)
+    mode = "RAG over policies/" if store else "no retrieval"
+    print(f"Desk chat - model {model or settings.model}, {mode}. Type /help for commands, /exit to quit.")
     if load:
         _handle_command(f"/load {load}", session)
     print()
@@ -227,4 +265,4 @@ def run_chat(model: str | None = None, temperature: float | None = None, show_th
             if not _handle_command(line, session):
                 return 0
             continue
-        _chat_turn(session, line, model, temperature, show_thinking)
+        _chat_turn(session, line, model, temperature, show_thinking, store, debug)
