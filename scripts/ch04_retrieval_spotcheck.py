@@ -7,8 +7,7 @@ the document(s) that hold the answer. Reports hit@1 and hit@4 at document level,
 Run: python scripts/ch04_retrieval_spotcheck.py
 """
 
-from desk.config import settings
-from desk.rag import Store
+from desk.rag import RetrievalConfig, Retriever
 
 QUESTIONS = [
     ("What is the warranty period for pumps?", {"warranty.md"}),
@@ -30,13 +29,13 @@ QUESTIONS = [
 
 
 def main() -> None:
-    store = Store()
-    k = settings.top_k
+    k = 4
+    retriever = Retriever(RetrievalConfig.naive(k))  # the Ch04 pipeline this script measured
     hit1 = hitk = rr = 0
     scored = [q for q in QUESTIONS if q[1]]
     print(f"{'question':<62} {'top-1 doc':<28} score  rank")
     for q, want in QUESTIONS:
-        hits = store.search(q, k)
+        hits = retriever.search(q).hits
         docs = [h.chunk.source for h in hits]
         rank = next((i for i, d in enumerate(docs, 1) if d in want), None)
         if want:

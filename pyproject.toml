@@ -11,6 +11,7 @@ dependencies = [
     "pydantic>=2.6",
     "faiss-cpu>=1.8",
     "numpy>=1.26",
+    "flashrank>=0.2",
 ]
 
 [project.scripts]

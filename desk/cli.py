@@ -1,7 +1,7 @@
 """Desk command-line entry point.
 
 Commands: `desk doctor` (pre-setup), `desk ask` (Challenge 1), `desk chat` (Challenge 2),
-`desk extract` and `desk accuracy` (Challenge 3), `desk ingest` and RAG in `desk ask` / `desk chat` (Challenge 4).
+`desk extract` and `desk accuracy` (Challenge 3), `desk ingest` and RAG in `desk ask` / `desk chat` (Challenge 4), `desk rag-eval` (Challenge 5).
 """
 
 from __future__ import annotations
@@ -62,7 +62,8 @@ def _footer(model: str | None, a) -> str:
 
 
 def ask_cmd(question: str, model: str | None, temperature: float | None,
-            no_rag: bool = False, debug: bool = False, k: int | None = None) -> int:
+            no_rag: bool = False, debug: bool = False, k: int | None = None, naive: bool = False,
+            off: dict | None = None) -> int:
     from desk.llm import LLMError, ask, complete
     log = lambda m: print(m, file=sys.stderr)
 
@@ -78,19 +79,23 @@ def ask_cmd(question: str, model: str | None, temperature: float | None,
         return 0
 
     from desk import rag
+    cfg = rag.config_from_flags(naive=naive, k=k, **(off or {}))
     try:
-        store = rag.Store()
+        res = rag.Retriever(cfg).search(question)
     except FileNotFoundError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
-    hits = store.search(question, k or settings.top_k)
+    hits = res.hits
     if debug:
-        print(f"retrieved top {len(hits)} (cosine similarity):\n{rag.format_hits(hits)}\n", file=sys.stderr)
+        print(f"pipeline: {cfg.label()}", file=sys.stderr)
+        if res.dropped_superseded:
+            print(f"dropped (superseded): {', '.join(res.dropped_superseded)}", file=sys.stderr)
+        print(f"retrieved top {len(hits)}:\n{rag.format_hits(hits)}\n", file=sys.stderr)
     messages = [{"role": "system", "content": rag.RAG_SYSTEM_PROMPT},
                 {"role": "user", "content": rag.rag_user_message(question, hits)}]
     try:
         a = complete(messages, model=model, temperature=0 if temperature is None else temperature,
-                     log=log)  # long timeout: ~1,600 prompt tokens + qwen3 reasoning on CPU
+                     log=log)  # long timeout: ~1,500 prompt tokens + qwen3 reasoning on CPU
     except LLMError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
@@ -106,13 +111,14 @@ def ask_cmd(question: str, model: str | None, temperature: float | None,
 def ingest_cmd() -> int:
     from desk import rag
     try:
-        s = rag.ingest(log=lambda m: print(m, file=sys.stderr))
+        for chunking in ("fixed", "structure"):
+            s = rag.ingest(chunking, log=lambda m: print(m, file=sys.stderr))
+            print(f"[{chunking}] {s['files']} files -> {s['chunks']} chunks "
+                  f"(added {s['added']}, updated {s['updated']}, unchanged {s['unchanged']}, removed {s['removed']}); "
+                  f"index holds {s['index_size']} vectors")
     except Exception as e:  # Ollama down, embed model missing...
         print(f"error: {e}", file=sys.stderr)
         return 1
-    print(f"ingested {s['files']} files -> {s['chunks']} chunks "
-          f"(added {s['added']}, updated {s['updated']}, unchanged {s['unchanged']}, removed {s['removed']}); "
-          f"index holds {s['index_size']} vectors")
     return 0
 
 
@@ -127,7 +133,13 @@ def main(argv: list[str] | None = None) -> int:
     p_ask.add_argument("--debug", action="store_true", help="print retrieved chunks and similarity scores")
     p_ask.add_argument("-k", type=int, help=f"chunks to retrieve (default {settings.top_k})")
     p_ask.add_argument("--no-rag", action="store_true", help="Challenge 1 behaviour: no retrieval")
-    sub.add_parser("ingest", help="chunk, embed and index policies/ (idempotent)")
+    p_ask.add_argument("--naive", action="store_true", help="Challenge 4 retrieval (fixed chunks, dense only)")
+    for step in ("hybrid", "rerank", "latest"):
+        p_ask.add_argument(f"--no-{step}", action="store_true", help=f"switch off the {step} step")
+    sub.add_parser("ingest", help="chunk, embed and index policies/ + catalog, both chunkings (idempotent)")
+    p_ev = sub.add_parser("rag-eval", help="Ch05: retrieval ablation on the golden set (+ faithfulness)")
+    p_ev.add_argument("--faithfulness", type=int, default=0, metavar="N",
+                      help="also generate + judge answers for the first N golden questions (final pipeline)")
     p_chat = sub.add_parser("chat", help="interactive conversation with memory and streaming")
     p_chat.add_argument("--model", help=f"override DESK_MODEL (default {settings.model})")
     p_chat.add_argument("--temperature", type=float, help="sampling temperature")
@@ -135,6 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     p_chat.add_argument("--load", metavar="NAME", help="start from a saved session")
     p_chat.add_argument("--no-rag", action="store_true", help="Challenge 2 behaviour: no retrieval")
     p_chat.add_argument("--debug", action="store_true", help="print retrieved chunks each turn")
+    p_chat.add_argument("--naive", action="store_true", help="Challenge 4 retrieval (no query rewriting etc.)")
     p_ext = sub.add_parser("extract", help="extract OrderRequest JSON from the customer emails")
     p_ext.add_argument("emails", nargs="*", help="email numbers to run, e.g. 5 11 (default: all 30)")
     p_ext.add_argument("--model", help=f"override DESK_MODEL (default {settings.model})")
@@ -155,10 +168,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "chat":
         from desk.chat import run_chat
         return run_chat(args.model, args.temperature, args.show_thinking, args.load,
-                        rag=not args.no_rag, debug=args.debug)
+                        rag=not args.no_rag, debug=args.debug, naive=args.naive)
 
     if args.command == "ask":
-        return ask_cmd(args.question, args.model, args.temperature, args.no_rag, args.debug, args.k)
+        return ask_cmd(args.question, args.model, args.temperature, args.no_rag, args.debug, args.k, args.naive,
+                       {"no_hybrid": args.no_hybrid, "no_rerank": args.no_rerank, "no_latest_only": args.no_latest})
+
+    if args.command == "rag-eval":
+        from desk.rag_eval import run
+        return run(args.faithfulness)
 
     if args.command == "ingest":
         return ingest_cmd()

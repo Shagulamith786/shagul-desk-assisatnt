@@ -174,9 +174,53 @@ Commands: `desk ingest`, then `desk ask [--debug] "..."` and `desk chat [--debug
   - hit@4 = 1.00 means little: top-4 of 13 chunks is almost a third of everything indexed. The misses at rank 1 are telling: "return an opened item" → 2024 policy; "new customer pay 30 days after delivery" → shipping; "cancel after shipped" → shipping; "share order history" → customer-communication.
   - **Finding:** 14 questions written by the same person who built the system is a smoke test, not a metric. Ch05 needs a proper golden set mapped to chunks, plus recall@5 and MRR, and a re-measure after every change.
 
-## Ch05 - Advanced RAG
-- [ ] "Where is order MS-10422 right now?"
-- [ ] 12% bulk discount on 340 units at ₹1,875 (correct answer: ₹5,61,000)
+## Ch05 - Advanced RAG, measured
+
+Commands: `desk ingest` (builds the `fixed` and `structure` indexes), then `desk rag-eval`. Results in `results/ch05/ablation.md` and `per_question.json`.
+
+### Golden set
+`data/labels/rag-golden.json`: 40 questions (10 table, 6 follow-up with chat history, 3 conflicting-policy, 4 exact-SKU). A chunk counts as relevant if it contains the question's **evidence text**, not a chunk ID, so the same set scores both chunking strategies. Conflict questions accept only the 2025 policy's text. `rag-eval` first checks that every evidence string exists in the sources.
+
+### What each step does
+- **Structure-aware chunking:** split on `##` headings; tables are never split; every chunk gets a header (document, doc_id, effective date, *Supersedes: …* / *SUPERSEDED BY …*). One chunk per catalog row. Result: 53 policy sections + 200 products = 253 chunks.
+- **Hybrid:** my own BM25 (k1 1.5, b 0.75; tokenizer keeps `ms-vlv-0200` whole *and* splits it) + dense, merged with reciprocal rank fusion (k = 60).
+- **Rerank:** FlashRank `ms-marco-MiniLM-L-12-v2` cross-encoder (ONNX, ~5 ms); 20 candidates → 5.
+- **Query rewriting:** follow-up + history → standalone query. Default `DESK_REWRITE=concat` prepends the previous user question; `DESK_REWRITE=llm` asks the model (see below).
+- **Metadata filter:** documents in the same family (doc_id without the year: POL-RET) with an older effective date are superseded and dropped. The answer prompt says to follow the latest effective date and say so.
+
+### Ablation (40 questions, k = 5, cumulative)
+| pipeline | recall@5 | MRR | hit@1 | table | follow-up | conflict | SKU | superseded chunks in top-5 | kept? |
+|---|---|---|---|---|---|---|---|---|---|
+| 1. baseline (Ch04: fixed chunks, dense) | 0.900 | 0.751 | 0.650 | 1.00 | 0.83 | 1.00 | 0.50 | 27 | - |
+| 2. + structure-aware chunking | 0.800 | 0.695 | 0.625 | 0.75 | 0.17 | 0.67 | 0.75 | 15 | no* |
+| 3. + hybrid BM25 + dense (RRF) | 0.875 | 0.826 | 0.800 | 0.75 | 0.50 | 1.00 | 1.00 | 14 | yes |
+| 4. + rerank (20 → 5) | 0.900 | 0.846 | 0.800 | 0.83 | 0.50 | 1.00 | 1.00 | 11 | yes |
+| 5. + query rewriting | 0.975 | 0.950 | 0.925 | 1.00 | 1.00 | 1.00 | 1.00 | 13 | yes |
+| 6. + latest effective date only | **0.975** | **0.963** | **0.950** | 1.00 | 1.00 | 1.00 | 1.00 | **0** | yes |
+
+Subset columns are recall@5. Runtime for all six pipelines: 95 s.
+
+**Reading it honestly**
+- **The baseline looks strong (0.90) for a bad reason:** at 500 tokens most policies are a *single* chunk, so retrieving the right document returns all of its text. 5 of 26 chunks is 19% of everything indexed. Its weaknesses show elsewhere: MRR 0.75, hit@1 0.65, SKU 0.50, and **27** outdated 2024 chunks in the top 5.
+- **\*Structure-aware chunking on its own made recall worse** (0.90 → 0.80; follow-ups 0.83 → 0.17). Smaller, more precise chunks no longer carry the whole document, so vague queries miss. By the "keep only what moves the number" rule it fails. I kept it anyway, because every later gain depends on it: rerank and BM25 need small, focused chunks, citations now point at a section, and the effective-date header is what the filter and the answer rely on. Without it, MRR would cap far lower. Stated plainly: it is a foundation, not an improvement on its own.
+- **Hybrid** fixed exact SKUs (0.75 → 1.00) and conflicts, and raised MRR the most (+0.13).
+- **Rewriting** fixed the follow-ups (0.50 → 1.00). "and for PPE?" alone retrieves nothing useful.
+- **The latest-only filter** removed every superseded chunk (13 → 0) and moved the 2025 policy to rank 1.
+- **Remaining miss (q24, "Can epoxy adhesive be shipped by air?"):** the top hits are epoxy *catalog rows*, and `hazardous-goods.md#1` (which hazard classes) beats `#2` (shipping restrictions). The words "epoxy" and "air" pull towards products, not the rule.
+
+### LLM query rewriting: too slow on this machine
+- `DESK_REWRITE=llm` gave good rewrites: "and for PPE?" → "PPE warranty period"; "what about Delhivery?" → "Delhivery shipping time"; "and if the order is smaller?" → "shipping policy for orders below ₹25,000".
+- But qwen3:4b on CPU took **208–280 s per rewrite**, generating ~2,000 hidden reasoning tokens even with `think=False`. One rewrite ran past 6 minutes even with qwen3's `/no_think` switch.
+- So the default is `concat` (previous user question + follow-up): instant, and it reached follow-up recall 1.00 on this set. An LLM rewrite needs a faster or non-reasoning model.
+
+### Done when
+- [x] Ablation table exists; **recall@5 0.975 ≥ 0.85**
+- [x] Exact SKU lookup: SKU-subset recall 1.00. `MS-PMP-0120` → `catalog.csv#MS-PMP-0120` at rank 1; the Ch04 pipeline returned `catalog.csv#6` (a block of 20 products), `customer-communication.md`, …
+- [x] Contradictory-policy question answered from the newer document. "How long do I have to return an opened item, and is there a restocking fee?" → all five `returns-policy-2024.md` chunks dropped as superseded; top 2 = `returns-policy-2025.md#2` (0.97) and `#3` (0.94); answer: *"You have 30 days to return an opened item if it is unused and in resellable condition with original packaging [returns-policy-2025.md#2]. A 10% restocking fee applies to opened items, but this fee is waived if you choose..."* (120 s). In Ch04 the same kind of question got "15 days" from the 2024 policy. Whether the answer explicitly says the 2025 policy supersedes 2024 is being re-checked (my first run truncated the output).
+
+### Break it
+- [ ] "Where is order MS-10422 right now?" (running, results to follow)
+- [ ] "What is a 12% bulk discount on 340 units at ₹1,875 each?" (correct: 340 × 1,875 = ₹6,37,500; 12% off = ₹5,61,000)
 - [ ] "Cancel that order."
 
 ## Ch06 - Tool calling

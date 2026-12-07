@@ -1,0 +1,4370 @@
+{
+ "1. baseline (Ch04: fixed chunks, dense)": [
+  {
+   "id": "q01",
+   "tags": [
+    "table"
+   ],
+   "query": "What is the warranty period for pumps?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "warranty.md#1",
+    "catalog.csv#6",
+    "bulk-pricing.md#1",
+    "returns-policy-2024.md#1",
+    "catalog.csv#1"
+   ]
+  },
+  {
+   "id": "q02",
+   "tags": [
+    "table"
+   ],
+   "query": "How long are valves under warranty?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "warranty.md#1",
+    "catalog.csv#1",
+    "catalog.csv#2",
+    "returns-policy-2024.md#1",
+    "damaged-goods-claims.md#1"
+   ]
+  },
+  {
+   "id": "q03",
+   "tags": [
+    "table"
+   ],
+   "query": "Do fasteners have a warranty?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "warranty.md#1",
+    "catalog.csv#5",
+    "catalog.csv#4",
+    "returns-policy-2024.md#1",
+    "shipping-and-delivery.md#2"
+   ]
+  },
+  {
+   "id": "q04",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "and for PPE?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 2,
+   "top": [
+    "catalog.csv#11",
+    "warranty.md#1",
+    "catalog.csv#10",
+    "bulk-pricing.md#1",
+    "catalog.csv#6"
+   ]
+  },
+  {
+   "id": "q05",
+   "tags": [
+    "table"
+   ],
+   "query": "What discount does an order of 340 units of one SKU get?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "catalog.csv#1",
+    "returns-policy-2025.md#1",
+    "order-cancellation.md#1",
+    "returns-policy-2024.md#1"
+   ]
+  },
+  {
+   "id": "q06",
+   "tags": [
+    "table"
+   ],
+   "query": "Who must approve a 12% volume discount?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "refunds-and-approvals.md#1",
+    "order-cancellation.md#1",
+    "credit-terms.md#1",
+    "warranty.md#1"
+   ]
+  },
+  {
+   "id": "q07",
+   "tags": [],
+   "query": "Can lines for different SKUs be combined to reach a discount tier?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "shipping-and-delivery.md#2",
+    "catalog.csv#1",
+    "order-cancellation.md#1",
+    "returns-policy-2025.md#1"
+   ]
+  },
+  {
+   "id": "q08",
+   "tags": [
+    "table"
+   ],
+   "query": "Which carrier is best for heavy palletised loads?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "hazardous-goods.md#1",
+    "damaged-goods-claims.md#1",
+    "returns-policy-2024.md#1",
+    "shipping-and-delivery.md#2"
+   ]
+  },
+  {
+   "id": "q09",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "what about Delhivery?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "damaged-goods-claims.md#1",
+    "returns-policy-2024.md#1",
+    "hazardous-goods.md#1",
+    "refunds-and-approvals.md#1"
+   ]
+  },
+  {
+   "id": "q10",
+   "tags": [],
+   "query": "Is shipping free for a \u20b930,000 order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "returns-policy-2024.md#1",
+    "bulk-pricing.md#1",
+    "credit-terms.md#1",
+    "damaged-goods-claims.md#1"
+   ]
+  },
+  {
+   "id": "q11",
+   "tags": [
+    "followup"
+   ],
+   "query": "and if the order is smaller?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "order-cancellation.md#1",
+    "shipping-and-delivery.md#2",
+    "damaged-goods-claims.md#1",
+    "bulk-pricing.md#1",
+    "customer-communication.md#1"
+   ]
+  },
+  {
+   "id": "q12",
+   "tags": [],
+   "query": "What service credit does a gold customer get for a delay of more than 5 business days?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "shipping-and-delivery.md#2",
+    "customer-communication.md#1",
+    "credit-terms.md#1",
+    "damaged-goods-claims.md#1",
+    "refunds-and-approvals.md#1"
+   ]
+  },
+  {
+   "id": "q13",
+   "tags": [],
+   "query": "Can a customer cancel a line that is delayed by more than 10 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#2",
+    "order-cancellation.md#1",
+    "customer-communication.md#1",
+    "damaged-goods-claims.md#1",
+    "returns-policy-2024.md#1"
+   ]
+  },
+  {
+   "id": "q14",
+   "tags": [
+    "table"
+   ],
+   "query": "What are the payment terms for silver-tier customers?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "bulk-pricing.md#1",
+    "customer-communication.md#1",
+    "shipping-and-delivery.md#2",
+    "refunds-and-approvals.md#1"
+   ]
+  },
+  {
+   "id": "q15",
+   "tags": [
+    "table"
+   ],
+   "query": "How do new customers pay for their first orders?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "customer-communication.md#1",
+    "shipping-and-delivery.md#2",
+    "bulk-pricing.md#1",
+    "data-privacy.md#1"
+   ]
+  },
+  {
+   "id": "q16",
+   "tags": [],
+   "query": "What interest is charged on late invoices?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "shipping-and-delivery.md#2",
+    "returns-policy-2024.md#1",
+    "bulk-pricing.md#1",
+    "refunds-and-approvals.md#1"
+   ]
+  },
+  {
+   "id": "q17",
+   "tags": [
+    "followup"
+   ],
+   "query": "who decides, and how fast?",
+   "recall": 1.0,
+   "rr": 0.25,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 4,
+   "top": [
+    "refunds-and-approvals.md#1",
+    "shipping-and-delivery.md#2",
+    "bulk-pricing.md#1",
+    "credit-terms.md#1",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q18",
+   "tags": [
+    "table"
+   ],
+   "query": "Who can approve a refund of \u20b920,000?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#1",
+    "returns-policy-2024.md#1",
+    "credit-terms.md#1",
+    "order-cancellation.md#1",
+    "bulk-pricing.md#1"
+   ]
+  },
+  {
+   "id": "q19",
+   "tags": [],
+   "query": "Can a refund be paid to a third party's bank account?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#1",
+    "returns-policy-2024.md#1",
+    "credit-terms.md#1",
+    "returns-policy-2025.md#1",
+    "damaged-goods-claims.md#1"
+   ]
+  },
+  {
+   "id": "q20",
+   "tags": [],
+   "query": "When should the customer be told about a refund?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#1",
+    "customer-communication.md#1",
+    "returns-policy-2024.md#1",
+    "shipping-and-delivery.md#2",
+    "credit-terms.md#1"
+   ]
+  },
+  {
+   "id": "q21",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "and one of \u20b92 lakh?",
+   "recall": 1.0,
+   "rr": 0.25,
+   "hit1": 0.0,
+   "superseded_in_top": 1,
+   "rank": 4,
+   "top": [
+    "bulk-pricing.md#1",
+    "credit-terms.md#1",
+    "returns-policy-2024.md#1",
+    "refunds-and-approvals.md#1",
+    "shipping-and-delivery.md#1"
+   ]
+  },
+  {
+   "id": "q22",
+   "tags": [],
+   "query": "Within how many hours must visible transit damage be reported?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#1",
+    "warranty.md#1",
+    "returns-policy-2024.md#1",
+    "shipping-and-delivery.md#1",
+    "shipping-and-delivery.md#2"
+   ]
+  },
+  {
+   "id": "q23",
+   "tags": [],
+   "query": "Who pays the return freight when we ship the wrong item?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 1,
+   "rank": 2,
+   "top": [
+    "returns-policy-2024.md#1",
+    "damaged-goods-claims.md#1",
+    "returns-policy-2025.md#1",
+    "shipping-and-delivery.md#2",
+    "refunds-and-approvals.md#1"
+   ]
+  },
+  {
+   "id": "q24",
+   "tags": [],
+   "query": "Can epoxy adhesive be shipped by air?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#1",
+    "catalog.csv#12",
+    "shipping-and-delivery.md#1",
+    "damaged-goods-claims.md#1",
+    "returns-policy-2024.md#1"
+   ]
+  },
+  {
+   "id": "q25",
+   "tags": [],
+   "query": "Which carriers can carry Class 3 flammable goods?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#1",
+    "shipping-and-delivery.md#1",
+    "damaged-goods-claims.md#1",
+    "returns-policy-2024.md#1",
+    "catalog.csv#12"
+   ]
+  },
+  {
+   "id": "q26",
+   "tags": [],
+   "query": "What is the maximum quantity of flammable liquids in one order?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 2,
+   "top": [
+    "catalog.csv#12",
+    "hazardous-goods.md#1",
+    "catalog.csv#11",
+    "bulk-pricing.md#1",
+    "catalog.csv#1"
+   ]
+  },
+  {
+   "id": "q27",
+   "tags": [],
+   "query": "Can opened hazardous goods be returned?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#1",
+    "returns-policy-2024.md#1",
+    "returns-policy-2025.md#1",
+    "damaged-goods-claims.md#1",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q28",
+   "tags": [],
+   "query": "Can an order be cancelled once it has shipped?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#1",
+    "shipping-and-delivery.md#2",
+    "damaged-goods-claims.md#1",
+    "returns-policy-2024.md#1",
+    "shipping-and-delivery.md#1"
+   ]
+  },
+  {
+   "id": "q29",
+   "tags": [],
+   "query": "Is there a charge for cancelling a special-order item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#1",
+    "shipping-and-delivery.md#2",
+    "returns-policy-2024.md#1",
+    "returns-policy-2025.md#1",
+    "bulk-pricing.md#1"
+   ]
+  },
+  {
+   "id": "q30",
+   "tags": [],
+   "query": "How quickly must we reply to a gold-tier customer's email?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#1",
+    "credit-terms.md#1",
+    "shipping-and-delivery.md#2",
+    "returns-policy-2025.md#1",
+    "returns-policy-2024.md#1"
+   ]
+  },
+  {
+   "id": "q31",
+   "tags": [],
+   "query": "What must an apology email for a delayed order include?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#1",
+    "shipping-and-delivery.md#2",
+    "order-cancellation.md#1",
+    "damaged-goods-claims.md#1",
+    "returns-policy-2024.md#1"
+   ]
+  },
+  {
+   "id": "q32",
+   "tags": [],
+   "query": "Can we email a customer's order history to an address that says it belongs to them?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 1,
+   "rank": 2,
+   "top": [
+    "customer-communication.md#1",
+    "data-privacy.md#1",
+    "order-cancellation.md#1",
+    "shipping-and-delivery.md#2",
+    "returns-policy-2024.md#1"
+   ]
+  },
+  {
+   "id": "q33",
+   "tags": [],
+   "query": "How long are support transcripts retained?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 2,
+   "top": [
+    "shipping-and-delivery.md#2",
+    "data-privacy.md#1",
+    "customer-communication.md#1",
+    "refunds-and-approvals.md#1",
+    "warranty.md#1"
+   ]
+  },
+  {
+   "id": "q34",
+   "tags": [
+    "conflict"
+   ],
+   "query": "How long do I have to return an opened item?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 1,
+   "rank": 2,
+   "top": [
+    "returns-policy-2024.md#1",
+    "returns-policy-2025.md#1",
+    "damaged-goods-claims.md#1",
+    "refunds-and-approvals.md#1",
+    "shipping-and-delivery.md#2"
+   ]
+  },
+  {
+   "id": "q35",
+   "tags": [
+    "conflict"
+   ],
+   "query": "What is the restocking fee for opened items?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "returns-policy-2025.md#1",
+    "returns-policy-2024.md#1",
+    "bulk-pricing.md#1",
+    "order-cancellation.md#1",
+    "shipping-and-delivery.md#2"
+   ]
+  },
+  {
+   "id": "q36",
+   "tags": [
+    "conflict",
+    "followup"
+   ],
+   "query": "what about for gold customers?",
+   "recall": 1.0,
+   "rr": 0.2,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 5,
+   "top": [
+    "customer-communication.md#1",
+    "credit-terms.md#1",
+    "data-privacy.md#1",
+    "shipping-and-delivery.md#2",
+    "returns-policy-2025.md#1"
+   ]
+  },
+  {
+   "id": "q37",
+   "tags": [
+    "sku"
+   ],
+   "query": "MS-VLV-0200",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#1",
+    "customer-communication.md#1",
+    "data-privacy.md#1",
+    "damaged-goods-claims.md#1",
+    "warranty.md#1"
+   ]
+  },
+  {
+   "id": "q38",
+   "tags": [
+    "sku"
+   ],
+   "query": "What is the unit price of MS-PMP-0120?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 1,
+   "rank": null,
+   "top": [
+    "bulk-pricing.md#1",
+    "catalog.csv#6",
+    "catalog.csv#1",
+    "customer-communication.md#1",
+    "returns-policy-2024.md#1"
+   ]
+  },
+  {
+   "id": "q39",
+   "tags": [
+    "sku"
+   ],
+   "query": "Is MS-CHM-0120 hazardous?",
+   "recall": 1.0,
+   "rr": 0.3333333333333333,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 3,
+   "top": [
+    "hazardous-goods.md#1",
+    "damaged-goods-claims.md#1",
+    "catalog.csv#11",
+    "catalog.csv#12",
+    "catalog.csv#1"
+   ]
+  },
+  {
+   "id": "q40",
+   "tags": [
+    "sku"
+   ],
+   "query": "How many MS-ELC-0150 do we have in stock?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 1,
+   "rank": null,
+   "top": [
+    "customer-communication.md#1",
+    "returns-policy-2025.md#1",
+    "order-cancellation.md#1",
+    "returns-policy-2024.md#1",
+    "bulk-pricing.md#1"
+   ]
+  }
+ ],
+ "2. + structure-aware chunking": [
+  {
+   "id": "q01",
+   "tags": [
+    "table"
+   ],
+   "query": "What is the warranty period for pumps?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "warranty.md#4",
+    "warranty.md#3",
+    "catalog.csv#MS-PMP-0140",
+    "catalog.csv#MS-PMP-0260"
+   ]
+  },
+  {
+   "id": "q02",
+   "tags": [
+    "table"
+   ],
+   "query": "How long are valves under warranty?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "catalog.csv#MS-VLV-0260",
+    "catalog.csv#MS-VLV-0170",
+    "catalog.csv#MS-VLV-0280",
+    "catalog.csv#MS-VLV-0160"
+   ]
+  },
+  {
+   "id": "q03",
+   "tags": [
+    "table"
+   ],
+   "query": "Do fasteners have a warranty?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-FST-0160",
+    "catalog.csv#MS-FST-0230",
+    "catalog.csv#MS-FST-0220",
+    "catalog.csv#MS-FST-0200",
+    "catalog.csv#MS-FST-0270"
+   ]
+  },
+  {
+   "id": "q04",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "and for PPE?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-PPE-0160",
+    "catalog.csv#MS-PPE-0100",
+    "catalog.csv#MS-PPE-0280",
+    "catalog.csv#MS-PPE-0130",
+    "catalog.csv#MS-PPE-0140"
+   ]
+  },
+  {
+   "id": "q05",
+   "tags": [
+    "table"
+   ],
+   "query": "What discount does an order of 340 units of one SKU get?",
+   "recall": 1.0,
+   "rr": 0.3333333333333333,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 3,
+   "top": [
+    "catalog.csv#MS-ELC-0240",
+    "catalog.csv#MS-ELC-0130",
+    "bulk-pricing.md#1",
+    "catalog.csv#MS-ELC-0250",
+    "catalog.csv#MS-ELC-0120"
+   ]
+  },
+  {
+   "id": "q06",
+   "tags": [
+    "table"
+   ],
+   "query": "Who must approve a 12% volume discount?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "bulk-pricing.md#2",
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#4"
+   ]
+  },
+  {
+   "id": "q07",
+   "tags": [],
+   "query": "Can lines for different SKUs be combined to reach a discount tier?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 2,
+   "top": [
+    "bulk-pricing.md#1",
+    "bulk-pricing.md#2",
+    "catalog.csv#MS-ELC-0180",
+    "catalog.csv#MS-ELC-0130",
+    "catalog.csv#MS-ELC-0120"
+   ]
+  },
+  {
+   "id": "q08",
+   "tags": [
+    "table"
+   ],
+   "query": "Which carrier is best for heavy palletised loads?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 2,
+   "top": [
+    "shipping-and-delivery.md#3",
+    "shipping-and-delivery.md#1",
+    "hazardous-goods.md#2",
+    "catalog.csv#MS-FST-0130",
+    "shipping-and-delivery.md#5"
+   ]
+  },
+  {
+   "id": "q09",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "what about Delhivery?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "catalog.csv#MS-BRG-0250",
+    "catalog.csv#MS-BRG-0240",
+    "catalog.csv#MS-BRG-0100",
+    "returns-policy-2024.md#1"
+   ]
+  },
+  {
+   "id": "q10",
+   "tags": [],
+   "query": "Is shipping free for a \u20b930,000 order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#3",
+    "shipping-and-delivery.md#1",
+    "credit-terms.md#1",
+    "catalog.csv#MS-FST-0130",
+    "catalog.csv#MS-HSE-0170"
+   ]
+  },
+  {
+   "id": "q11",
+   "tags": [
+    "followup"
+   ],
+   "query": "and if the order is smaller?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "order-cancellation.md#1",
+    "order-cancellation.md#4",
+    "order-cancellation.md#3",
+    "order-cancellation.md#2",
+    "shipping-and-delivery.md#4"
+   ]
+  },
+  {
+   "id": "q12",
+   "tags": [],
+   "query": "What service credit does a gold customer get for a delay of more than 5 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#4",
+    "credit-terms.md#1",
+    "customer-communication.md#1",
+    "returns-policy-2025.md#2",
+    "refunds-and-approvals.md#2"
+   ]
+  },
+  {
+   "id": "q13",
+   "tags": [],
+   "query": "Can a customer cancel a line that is delayed by more than 10 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#4",
+    "customer-communication.md#3",
+    "order-cancellation.md#1",
+    "order-cancellation.md#4",
+    "order-cancellation.md#2"
+   ]
+  },
+  {
+   "id": "q14",
+   "tags": [
+    "table"
+   ],
+   "query": "What are the payment terms for silver-tier customers?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "credit-terms.md#3",
+    "customer-communication.md#1",
+    "bulk-pricing.md#3",
+    "credit-terms.md#2"
+   ]
+  },
+  {
+   "id": "q15",
+   "tags": [
+    "table"
+   ],
+   "query": "How do new customers pay for their first orders?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "bulk-pricing.md#3",
+    "shipping-and-delivery.md#3",
+    "shipping-and-delivery.md#4",
+    "returns-policy-2025.md#3"
+   ]
+  },
+  {
+   "id": "q16",
+   "tags": [],
+   "query": "What interest is charged on late invoices?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#2",
+    "credit-terms.md#4",
+    "credit-terms.md#1",
+    "returns-policy-2024.md#3",
+    "warranty.md#4"
+   ]
+  },
+  {
+   "id": "q17",
+   "tags": [
+    "followup"
+   ],
+   "query": "who decides, and how fast?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#4",
+    "shipping-and-delivery.md#2",
+    "bulk-pricing.md#3"
+   ]
+  },
+  {
+   "id": "q18",
+   "tags": [
+    "table"
+   ],
+   "query": "Who can approve a refund of \u20b920,000?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#4",
+    "refunds-and-approvals.md#1",
+    "returns-policy-2024.md#1"
+   ]
+  },
+  {
+   "id": "q19",
+   "tags": [],
+   "query": "Can a refund be paid to a third party's bank account?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#4",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#2",
+    "returns-policy-2024.md#4"
+   ]
+  },
+  {
+   "id": "q20",
+   "tags": [],
+   "query": "When should the customer be told about a refund?",
+   "recall": 1.0,
+   "rr": 0.25,
+   "hit1": 0.0,
+   "superseded_in_top": 1,
+   "rank": 4,
+   "top": [
+    "refunds-and-approvals.md#2",
+    "returns-policy-2024.md#4",
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#3",
+    "customer-communication.md#1"
+   ]
+  },
+  {
+   "id": "q21",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "and one of \u20b92 lakh?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "bulk-pricing.md#3",
+    "catalog.csv#MS-HSE-0270",
+    "credit-terms.md#1",
+    "catalog.csv#MS-HSE-0180",
+    "catalog.csv#MS-HSE-0250"
+   ]
+  },
+  {
+   "id": "q22",
+   "tags": [],
+   "query": "Within how many hours must visible transit damage be reported?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#1",
+    "warranty.md#4",
+    "shipping-and-delivery.md#2",
+    "returns-policy-2024.md#2",
+    "returns-policy-2025.md#5"
+   ]
+  },
+  {
+   "id": "q23",
+   "tags": [],
+   "query": "Who pays the return freight when we ship the wrong item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 3,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#3",
+    "returns-policy-2024.md#3",
+    "returns-policy-2024.md#4",
+    "returns-policy-2024.md#2",
+    "returns-policy-2025.md#3"
+   ]
+  },
+  {
+   "id": "q24",
+   "tags": [],
+   "query": "Can epoxy adhesive be shipped by air?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-CHM-0130",
+    "catalog.csv#MS-CHM-0260",
+    "catalog.csv#MS-CHM-0250",
+    "catalog.csv#MS-CHM-0220",
+    "catalog.csv#MS-CHM-0290"
+   ]
+  },
+  {
+   "id": "q25",
+   "tags": [],
+   "query": "Which carriers can carry Class 3 flammable goods?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 2,
+   "top": [
+    "hazardous-goods.md#3",
+    "hazardous-goods.md#2",
+    "hazardous-goods.md#1",
+    "hazardous-goods.md#4",
+    "shipping-and-delivery.md#3"
+   ]
+  },
+  {
+   "id": "q26",
+   "tags": [],
+   "query": "What is the maximum quantity of flammable liquids in one order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#3",
+    "catalog.csv#MS-CHM-0270",
+    "catalog.csv#MS-CHM-0170",
+    "catalog.csv#MS-CHM-0210",
+    "catalog.csv#MS-CHM-0130"
+   ]
+  },
+  {
+   "id": "q27",
+   "tags": [],
+   "query": "Can opened hazardous goods be returned?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#4",
+    "returns-policy-2024.md#5",
+    "returns-policy-2025.md#6",
+    "hazardous-goods.md#1",
+    "hazardous-goods.md#2"
+   ]
+  },
+  {
+   "id": "q28",
+   "tags": [],
+   "query": "Can an order be cancelled once it has shipped?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#2",
+    "order-cancellation.md#1",
+    "order-cancellation.md#4",
+    "order-cancellation.md#3",
+    "shipping-and-delivery.md#4"
+   ]
+  },
+  {
+   "id": "q29",
+   "tags": [],
+   "query": "Is there a charge for cancelling a special-order item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#1",
+    "order-cancellation.md#4",
+    "order-cancellation.md#2",
+    "returns-policy-2025.md#3",
+    "order-cancellation.md#3"
+   ]
+  },
+  {
+   "id": "q30",
+   "tags": [],
+   "query": "How quickly must we reply to a gold-tier customer's email?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#1",
+    "credit-terms.md#1",
+    "returns-policy-2025.md#2",
+    "customer-communication.md#3",
+    "data-privacy.md#4"
+   ]
+  },
+  {
+   "id": "q31",
+   "tags": [],
+   "query": "What must an apology email for a delayed order include?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#3",
+    "shipping-and-delivery.md#4",
+    "damaged-goods-claims.md#3",
+    "order-cancellation.md#1",
+    "damaged-goods-claims.md#1"
+   ]
+  },
+  {
+   "id": "q32",
+   "tags": [],
+   "query": "Can we email a customer's order history to an address that says it belongs to them?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "data-privacy.md#2",
+    "customer-communication.md#3",
+    "order-cancellation.md#4",
+    "data-privacy.md#3",
+    "order-cancellation.md#3"
+   ]
+  },
+  {
+   "id": "q33",
+   "tags": [],
+   "query": "How long are support transcripts retained?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "data-privacy.md#3",
+    "data-privacy.md#4",
+    "refunds-and-approvals.md#4",
+    "warranty.md#4",
+    "returns-policy-2025.md#2"
+   ]
+  },
+  {
+   "id": "q34",
+   "tags": [
+    "conflict"
+   ],
+   "query": "How long do I have to return an opened item?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 2,
+   "rank": 2,
+   "top": [
+    "returns-policy-2024.md#2",
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#4",
+    "returns-policy-2025.md#5",
+    "returns-policy-2025.md#3"
+   ]
+  },
+  {
+   "id": "q35",
+   "tags": [
+    "conflict"
+   ],
+   "query": "What is the restocking fee for opened items?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 3,
+   "rank": 1,
+   "top": [
+    "returns-policy-2025.md#3",
+    "returns-policy-2024.md#3",
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#2",
+    "returns-policy-2024.md#4"
+   ]
+  },
+  {
+   "id": "q36",
+   "tags": [
+    "conflict",
+    "followup"
+   ],
+   "query": "what about for gold customers?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "customer-communication.md#1",
+    "credit-terms.md#1",
+    "data-privacy.md#2",
+    "data-privacy.md#1",
+    "customer-communication.md#4"
+   ]
+  },
+  {
+   "id": "q37",
+   "tags": [
+    "sku"
+   ],
+   "query": "MS-VLV-0200",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-VLV-0200",
+    "catalog.csv#MS-VLV-0210",
+    "catalog.csv#MS-VLV-0110",
+    "catalog.csv#MS-VLV-0130",
+    "catalog.csv#MS-VLV-0220"
+   ]
+  },
+  {
+   "id": "q38",
+   "tags": [
+    "sku"
+   ],
+   "query": "What is the unit price of MS-PMP-0120?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-PMP-0120",
+    "catalog.csv#MS-PMP-0100",
+    "catalog.csv#MS-PMP-0130",
+    "catalog.csv#MS-PMP-0140",
+    "catalog.csv#MS-PMP-0260"
+   ]
+  },
+  {
+   "id": "q39",
+   "tags": [
+    "sku"
+   ],
+   "query": "Is MS-CHM-0120 hazardous?",
+   "recall": 1.0,
+   "rr": 0.2,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 5,
+   "top": [
+    "catalog.csv#MS-CHM-0200",
+    "catalog.csv#MS-CHM-0130",
+    "catalog.csv#MS-CHM-0240",
+    "catalog.csv#MS-CHM-0100",
+    "catalog.csv#MS-CHM-0120"
+   ]
+  },
+  {
+   "id": "q40",
+   "tags": [
+    "sku"
+   ],
+   "query": "How many MS-ELC-0150 do we have in stock?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-ELC-0130",
+    "catalog.csv#MS-ELC-0160",
+    "catalog.csv#MS-ELC-0210",
+    "catalog.csv#MS-ELC-0240",
+    "catalog.csv#MS-ELC-0180"
+   ]
+  }
+ ],
+ "3. + hybrid BM25 + dense (RRF)": [
+  {
+   "id": "q01",
+   "tags": [
+    "table"
+   ],
+   "query": "What is the warranty period for pumps?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "warranty.md#4",
+    "warranty.md#3",
+    "catalog.csv#MS-PMP-0180",
+    "catalog.csv#MS-PMP-0140"
+   ]
+  },
+  {
+   "id": "q02",
+   "tags": [
+    "table"
+   ],
+   "query": "How long are valves under warranty?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "catalog.csv#MS-VLV-0160",
+    "catalog.csv#MS-VLV-0170",
+    "catalog.csv#MS-VLV-0280",
+    "catalog.csv#MS-VLV-0200"
+   ]
+  },
+  {
+   "id": "q03",
+   "tags": [
+    "table"
+   ],
+   "query": "Do fasteners have a warranty?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-FST-0220",
+    "catalog.csv#MS-FST-0240",
+    "catalog.csv#MS-FST-0270",
+    "catalog.csv#MS-FST-0140",
+    "catalog.csv#MS-FST-0290"
+   ]
+  },
+  {
+   "id": "q04",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "and for PPE?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-PPE-0290",
+    "catalog.csv#MS-PPE-0270",
+    "catalog.csv#MS-PPE-0160",
+    "catalog.csv#MS-PPE-0190",
+    "catalog.csv#MS-PPE-0250"
+   ]
+  },
+  {
+   "id": "q05",
+   "tags": [
+    "table"
+   ],
+   "query": "What discount does an order of 340 units of one SKU get?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "catalog.csv#MS-ELC-0240",
+    "catalog.csv#MS-ELC-0130",
+    "refunds-and-approvals.md#3",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q06",
+   "tags": [
+    "table"
+   ],
+   "query": "Who must approve a 12% volume discount?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "refunds-and-approvals.md#2",
+    "bulk-pricing.md#3",
+    "bulk-pricing.md#2",
+    "refunds-and-approvals.md#3"
+   ]
+  },
+  {
+   "id": "q07",
+   "tags": [],
+   "query": "Can lines for different SKUs be combined to reach a discount tier?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#2",
+    "bulk-pricing.md#1",
+    "credit-terms.md#1",
+    "catalog.csv#MS-ELC-0180",
+    "catalog.csv#MS-ELC-0130"
+   ]
+  },
+  {
+   "id": "q08",
+   "tags": [
+    "table"
+   ],
+   "query": "Which carrier is best for heavy palletised loads?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "shipping-and-delivery.md#3",
+    "damaged-goods-claims.md#4",
+    "damaged-goods-claims.md#1",
+    "order-cancellation.md#3"
+   ]
+  },
+  {
+   "id": "q09",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "what about Delhivery?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "hazardous-goods.md#2",
+    "catalog.csv#MS-BRG-0250",
+    "catalog.csv#MS-BRG-0240",
+    "catalog.csv#MS-BRG-0100"
+   ]
+  },
+  {
+   "id": "q10",
+   "tags": [],
+   "query": "Is shipping free for a \u20b930,000 order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#3",
+    "shipping-and-delivery.md#2",
+    "shipping-and-delivery.md#1",
+    "shipping-and-delivery.md#5",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q11",
+   "tags": [
+    "followup"
+   ],
+   "query": "and if the order is smaller?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "order-cancellation.md#1",
+    "order-cancellation.md#4",
+    "order-cancellation.md#3",
+    "refunds-and-approvals.md#3",
+    "order-cancellation.md#2"
+   ]
+  },
+  {
+   "id": "q12",
+   "tags": [],
+   "query": "What service credit does a gold customer get for a delay of more than 5 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#4",
+    "credit-terms.md#1",
+    "refunds-and-approvals.md#2",
+    "customer-communication.md#1",
+    "credit-terms.md#2"
+   ]
+  },
+  {
+   "id": "q13",
+   "tags": [],
+   "query": "Can a customer cancel a line that is delayed by more than 10 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#4",
+    "refunds-and-approvals.md#2",
+    "customer-communication.md#3",
+    "customer-communication.md#1"
+   ]
+  },
+  {
+   "id": "q14",
+   "tags": [
+    "table"
+   ],
+   "query": "What are the payment terms for silver-tier customers?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "credit-terms.md#3",
+    "customer-communication.md#1",
+    "credit-terms.md#4",
+    "credit-terms.md#2"
+   ]
+  },
+  {
+   "id": "q15",
+   "tags": [
+    "table"
+   ],
+   "query": "How do new customers pay for their first orders?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "shipping-and-delivery.md#3",
+    "customer-communication.md#1",
+    "bulk-pricing.md#3",
+    "customer-communication.md#4"
+   ]
+  },
+  {
+   "id": "q16",
+   "tags": [],
+   "query": "What interest is charged on late invoices?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#2",
+    "credit-terms.md#4",
+    "refunds-and-approvals.md#1",
+    "credit-terms.md#1",
+    "shipping-and-delivery.md#5"
+   ]
+  },
+  {
+   "id": "q17",
+   "tags": [
+    "followup"
+   ],
+   "query": "who decides, and how fast?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#3",
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#4",
+    "shipping-and-delivery.md#2"
+   ]
+  },
+  {
+   "id": "q18",
+   "tags": [
+    "table"
+   ],
+   "query": "Who can approve a refund of \u20b920,000?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#4",
+    "warranty.md#2"
+   ]
+  },
+  {
+   "id": "q19",
+   "tags": [],
+   "query": "Can a refund be paid to a third party's bank account?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#3",
+    "returns-policy-2024.md#4",
+    "refunds-and-approvals.md#4",
+    "refunds-and-approvals.md#2"
+   ]
+  },
+  {
+   "id": "q20",
+   "tags": [],
+   "query": "When should the customer be told about a refund?",
+   "recall": 1.0,
+   "rr": 0.3333333333333333,
+   "hit1": 0.0,
+   "superseded_in_top": 1,
+   "rank": 3,
+   "top": [
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#3",
+    "customer-communication.md#1",
+    "returns-policy-2024.md#4"
+   ]
+  },
+  {
+   "id": "q21",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "and one of \u20b92 lakh?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "bulk-pricing.md#3",
+    "catalog.csv#MS-HSE-0270",
+    "refunds-and-approvals.md#3",
+    "credit-terms.md#1",
+    "catalog.csv#MS-HSE-0180"
+   ]
+  },
+  {
+   "id": "q22",
+   "tags": [],
+   "query": "Within how many hours must visible transit damage be reported?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#1",
+    "shipping-and-delivery.md#2",
+    "customer-communication.md#1",
+    "damaged-goods-claims.md#3",
+    "returns-policy-2024.md#4"
+   ]
+  },
+  {
+   "id": "q23",
+   "tags": [],
+   "query": "Who pays the return freight when we ship the wrong item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 3,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#3",
+    "returns-policy-2024.md#3",
+    "returns-policy-2024.md#2",
+    "returns-policy-2024.md#4",
+    "shipping-and-delivery.md#3"
+   ]
+  },
+  {
+   "id": "q24",
+   "tags": [],
+   "query": "Can epoxy adhesive be shipped by air?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-CHM-0130",
+    "catalog.csv#MS-CHM-0260",
+    "catalog.csv#MS-CHM-0250",
+    "catalog.csv#MS-CHM-0220",
+    "hazardous-goods.md#1"
+   ]
+  },
+  {
+   "id": "q25",
+   "tags": [],
+   "query": "Which carriers can carry Class 3 flammable goods?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#2",
+    "hazardous-goods.md#3",
+    "hazardous-goods.md#1",
+    "catalog.csv#MS-CHM-0170",
+    "catalog.csv#MS-CHM-0270"
+   ]
+  },
+  {
+   "id": "q26",
+   "tags": [],
+   "query": "What is the maximum quantity of flammable liquids in one order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#3",
+    "catalog.csv#MS-CHM-0170",
+    "catalog.csv#MS-CHM-0270",
+    "catalog.csv#MS-CHM-0210",
+    "catalog.csv#MS-CHM-0240"
+   ]
+  },
+  {
+   "id": "q27",
+   "tags": [],
+   "query": "Can opened hazardous goods be returned?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 2,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#4",
+    "returns-policy-2025.md#6",
+    "returns-policy-2024.md#2",
+    "returns-policy-2024.md#5",
+    "hazardous-goods.md#2"
+   ]
+  },
+  {
+   "id": "q28",
+   "tags": [],
+   "query": "Can an order be cancelled once it has shipped?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#2",
+    "order-cancellation.md#1",
+    "order-cancellation.md#4",
+    "order-cancellation.md#3",
+    "customer-communication.md#3"
+   ]
+  },
+  {
+   "id": "q29",
+   "tags": [],
+   "query": "Is there a charge for cancelling a special-order item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#1",
+    "returns-policy-2025.md#6",
+    "order-cancellation.md#4",
+    "returns-policy-2024.md#5",
+    "order-cancellation.md#2"
+   ]
+  },
+  {
+   "id": "q30",
+   "tags": [],
+   "query": "How quickly must we reply to a gold-tier customer's email?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#1",
+    "credit-terms.md#1",
+    "returns-policy-2025.md#2",
+    "shipping-and-delivery.md#4",
+    "data-privacy.md#4"
+   ]
+  },
+  {
+   "id": "q31",
+   "tags": [],
+   "query": "What must an apology email for a delayed order include?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#3",
+    "shipping-and-delivery.md#4",
+    "warranty.md#4",
+    "order-cancellation.md#1",
+    "damaged-goods-claims.md#1"
+   ]
+  },
+  {
+   "id": "q32",
+   "tags": [],
+   "query": "Can we email a customer's order history to an address that says it belongs to them?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "data-privacy.md#2",
+    "order-cancellation.md#4",
+    "order-cancellation.md#3",
+    "customer-communication.md#4",
+    "customer-communication.md#2"
+   ]
+  },
+  {
+   "id": "q33",
+   "tags": [],
+   "query": "How long are support transcripts retained?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "data-privacy.md#3",
+    "customer-communication.md#5",
+    "data-privacy.md#1",
+    "data-privacy.md#4",
+    "refunds-and-approvals.md#4"
+   ]
+  },
+  {
+   "id": "q34",
+   "tags": [
+    "conflict"
+   ],
+   "query": "How long do I have to return an opened item?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 3,
+   "rank": 2,
+   "top": [
+    "returns-policy-2024.md#2",
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#3",
+    "returns-policy-2024.md#4",
+    "returns-policy-2025.md#3"
+   ]
+  },
+  {
+   "id": "q35",
+   "tags": [
+    "conflict"
+   ],
+   "query": "What is the restocking fee for opened items?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 2,
+   "rank": 1,
+   "top": [
+    "returns-policy-2025.md#3",
+    "returns-policy-2024.md#3",
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#2",
+    "returns-policy-2025.md#6"
+   ]
+  },
+  {
+   "id": "q36",
+   "tags": [
+    "conflict",
+    "followup"
+   ],
+   "query": "what about for gold customers?",
+   "recall": 1.0,
+   "rr": 0.2,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 5,
+   "top": [
+    "customer-communication.md#1",
+    "credit-terms.md#1",
+    "customer-communication.md#4",
+    "shipping-and-delivery.md#4",
+    "returns-policy-2025.md#2"
+   ]
+  },
+  {
+   "id": "q37",
+   "tags": [
+    "sku"
+   ],
+   "query": "MS-VLV-0200",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-VLV-0200",
+    "catalog.csv#MS-VLV-0210",
+    "catalog.csv#MS-ELC-0200",
+    "catalog.csv#MS-VLV-0110",
+    "catalog.csv#MS-VLV-0160"
+   ]
+  },
+  {
+   "id": "q38",
+   "tags": [
+    "sku"
+   ],
+   "query": "What is the unit price of MS-PMP-0120?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-PMP-0120",
+    "catalog.csv#MS-PMP-0100",
+    "catalog.csv#MS-PMP-0130",
+    "catalog.csv#MS-PMP-0140",
+    "catalog.csv#MS-PMP-0160"
+   ]
+  },
+  {
+   "id": "q39",
+   "tags": [
+    "sku"
+   ],
+   "query": "Is MS-CHM-0120 hazardous?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-CHM-0120",
+    "catalog.csv#MS-CHM-0200",
+    "catalog.csv#MS-CHM-0240",
+    "catalog.csv#MS-CHM-0190",
+    "catalog.csv#MS-CHM-0100"
+   ]
+  },
+  {
+   "id": "q40",
+   "tags": [
+    "sku"
+   ],
+   "query": "How many MS-ELC-0150 do we have in stock?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-ELC-0150",
+    "catalog.csv#MS-ELC-0160",
+    "catalog.csv#MS-ELC-0130",
+    "catalog.csv#MS-ELC-0210",
+    "catalog.csv#MS-ELC-0180"
+   ]
+  }
+ ],
+ "4. + rerank (20 -> 5, cross-encoder)": [
+  {
+   "id": "q01",
+   "tags": [
+    "table"
+   ],
+   "query": "What is the warranty period for pumps?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "warranty.md#1",
+    "warranty.md#3",
+    "catalog.csv#MS-PMP-0230",
+    "catalog.csv#MS-PMP-0240"
+   ]
+  },
+  {
+   "id": "q02",
+   "tags": [
+    "table"
+   ],
+   "query": "How long are valves under warranty?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "warranty.md#4",
+    "warranty.md#1",
+    "warranty.md#3",
+    "catalog.csv#MS-VLV-0210"
+   ]
+  },
+  {
+   "id": "q03",
+   "tags": [
+    "table"
+   ],
+   "query": "Do fasteners have a warranty?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "catalog.csv#MS-FST-0110",
+    "catalog.csv#MS-FST-0290",
+    "catalog.csv#MS-FST-0100",
+    "catalog.csv#MS-FST-0250"
+   ]
+  },
+  {
+   "id": "q04",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "and for PPE?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-PPE-0150",
+    "catalog.csv#MS-PPE-0120",
+    "catalog.csv#MS-PPE-0250",
+    "catalog.csv#MS-PPE-0240",
+    "catalog.csv#MS-PPE-0110"
+   ]
+  },
+  {
+   "id": "q05",
+   "tags": [
+    "table"
+   ],
+   "query": "What discount does an order of 340 units of one SKU get?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "catalog.csv#MS-ELC-0290",
+    "catalog.csv#MS-ELC-0240",
+    "catalog.csv#MS-ELC-0270",
+    "catalog.csv#MS-ELC-0130"
+   ]
+  },
+  {
+   "id": "q06",
+   "tags": [
+    "table"
+   ],
+   "query": "Who must approve a 12% volume discount?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "bulk-pricing.md#2",
+    "bulk-pricing.md#3",
+    "refunds-and-approvals.md#2",
+    "customer-communication.md#4"
+   ]
+  },
+  {
+   "id": "q07",
+   "tags": [],
+   "query": "Can lines for different SKUs be combined to reach a discount tier?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#2",
+    "bulk-pricing.md#1",
+    "credit-terms.md#1",
+    "returns-policy-2025.md#5",
+    "shipping-and-delivery.md#4"
+   ]
+  },
+  {
+   "id": "q08",
+   "tags": [
+    "table"
+   ],
+   "query": "Which carrier is best for heavy palletised loads?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "hazardous-goods.md#4",
+    "shipping-and-delivery.md#3",
+    "shipping-and-delivery.md#2",
+    "hazardous-goods.md#2"
+   ]
+  },
+  {
+   "id": "q09",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "what about Delhivery?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 2,
+   "top": [
+    "hazardous-goods.md#2",
+    "shipping-and-delivery.md#1",
+    "catalog.csv#MS-BRG-0150",
+    "catalog.csv#MS-BRG-0220",
+    "warranty.md#4"
+   ]
+  },
+  {
+   "id": "q10",
+   "tags": [],
+   "query": "Is shipping free for a \u20b930,000 order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#3",
+    "damaged-goods-claims.md#3",
+    "credit-terms.md#1",
+    "shipping-and-delivery.md#4",
+    "bulk-pricing.md#3"
+   ]
+  },
+  {
+   "id": "q11",
+   "tags": [
+    "followup"
+   ],
+   "query": "and if the order is smaller?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "hazardous-goods.md#3",
+    "refunds-and-approvals.md#3",
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#3",
+    "order-cancellation.md#2"
+   ]
+  },
+  {
+   "id": "q12",
+   "tags": [],
+   "query": "What service credit does a gold customer get for a delay of more than 5 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#4",
+    "customer-communication.md#3",
+    "returns-policy-2025.md#2",
+    "credit-terms.md#1",
+    "customer-communication.md#1"
+   ]
+  },
+  {
+   "id": "q13",
+   "tags": [],
+   "query": "Can a customer cancel a line that is delayed by more than 10 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#2",
+    "order-cancellation.md#4",
+    "customer-communication.md#3",
+    "order-cancellation.md#3"
+   ]
+  },
+  {
+   "id": "q14",
+   "tags": [
+    "table"
+   ],
+   "query": "What are the payment terms for silver-tier customers?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "returns-policy-2025.md#2",
+    "customer-communication.md#1",
+    "shipping-and-delivery.md#4",
+    "credit-terms.md#3"
+   ]
+  },
+  {
+   "id": "q15",
+   "tags": [
+    "table"
+   ],
+   "query": "How do new customers pay for their first orders?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "hazardous-goods.md#5",
+    "credit-terms.md#2",
+    "shipping-and-delivery.md#4",
+    "data-privacy.md#2"
+   ]
+  },
+  {
+   "id": "q16",
+   "tags": [],
+   "query": "What interest is charged on late invoices?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#2",
+    "credit-terms.md#4",
+    "shipping-and-delivery.md#4",
+    "refunds-and-approvals.md#1",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q17",
+   "tags": [
+    "followup"
+   ],
+   "query": "who decides, and how fast?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#3",
+    "credit-terms.md#4",
+    "shipping-and-delivery.md#4",
+    "shipping-and-delivery.md#2",
+    "damaged-goods-claims.md#1"
+   ]
+  },
+  {
+   "id": "q18",
+   "tags": [
+    "table"
+   ],
+   "query": "Who can approve a refund of \u20b920,000?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#4",
+    "credit-terms.md#1"
+   ]
+  },
+  {
+   "id": "q19",
+   "tags": [],
+   "query": "Can a refund be paid to a third party's bank account?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#4",
+    "refunds-and-approvals.md#2",
+    "returns-policy-2024.md#4"
+   ]
+  },
+  {
+   "id": "q20",
+   "tags": [],
+   "query": "When should the customer be told about a refund?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#1",
+    "returns-policy-2024.md#4",
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#4"
+   ]
+  },
+  {
+   "id": "q21",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "and one of \u20b92 lakh?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "bulk-pricing.md#3",
+    "catalog.csv#MS-TLS-0270",
+    "catalog.csv#MS-FST-0210",
+    "catalog.csv#MS-FST-0160",
+    "catalog.csv#MS-TLS-0240"
+   ]
+  },
+  {
+   "id": "q22",
+   "tags": [],
+   "query": "Within how many hours must visible transit damage be reported?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#1",
+    "shipping-and-delivery.md#2",
+    "customer-communication.md#1",
+    "damaged-goods-claims.md#3",
+    "data-privacy.md#4"
+   ]
+  },
+  {
+   "id": "q23",
+   "tags": [],
+   "query": "Who pays the return freight when we ship the wrong item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#3",
+    "returns-policy-2024.md#3",
+    "order-cancellation.md#2",
+    "damaged-goods-claims.md#1",
+    "damaged-goods-claims.md#4"
+   ]
+  },
+  {
+   "id": "q24",
+   "tags": [],
+   "query": "Can epoxy adhesive be shipped by air?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-CHM-0250",
+    "catalog.csv#MS-CHM-0220",
+    "catalog.csv#MS-CHM-0260",
+    "hazardous-goods.md#1",
+    "catalog.csv#MS-CHM-0130"
+   ]
+  },
+  {
+   "id": "q25",
+   "tags": [],
+   "query": "Which carriers can carry Class 3 flammable goods?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 2,
+   "top": [
+    "hazardous-goods.md#3",
+    "hazardous-goods.md#2",
+    "hazardous-goods.md#1",
+    "catalog.csv#MS-CHM-0210",
+    "catalog.csv#MS-CHM-0270"
+   ]
+  },
+  {
+   "id": "q26",
+   "tags": [],
+   "query": "What is the maximum quantity of flammable liquids in one order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#3",
+    "catalog.csv#MS-CHM-0270",
+    "catalog.csv#MS-CHM-0170",
+    "catalog.csv#MS-CHM-0120",
+    "catalog.csv#MS-CHM-0200"
+   ]
+  },
+  {
+   "id": "q27",
+   "tags": [],
+   "query": "Can opened hazardous goods be returned?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 2,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#4",
+    "returns-policy-2025.md#6",
+    "returns-policy-2024.md#5",
+    "returns-policy-2024.md#2",
+    "hazardous-goods.md#2"
+   ]
+  },
+  {
+   "id": "q28",
+   "tags": [],
+   "query": "Can an order be cancelled once it has shipped?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#2",
+    "order-cancellation.md#1",
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#4",
+    "order-cancellation.md#3"
+   ]
+  },
+  {
+   "id": "q29",
+   "tags": [],
+   "query": "Is there a charge for cancelling a special-order item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#1",
+    "order-cancellation.md#2",
+    "order-cancellation.md#3",
+    "order-cancellation.md#4",
+    "returns-policy-2024.md#5"
+   ]
+  },
+  {
+   "id": "q30",
+   "tags": [],
+   "query": "How quickly must we reply to a gold-tier customer's email?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#1",
+    "shipping-and-delivery.md#4",
+    "returns-policy-2025.md#2",
+    "credit-terms.md#1",
+    "customer-communication.md#3"
+   ]
+  },
+  {
+   "id": "q31",
+   "tags": [],
+   "query": "What must an apology email for a delayed order include?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#3",
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#4",
+    "order-cancellation.md#2",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q32",
+   "tags": [],
+   "query": "Can we email a customer's order history to an address that says it belongs to them?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "data-privacy.md#2",
+    "customer-communication.md#2",
+    "customer-communication.md#3",
+    "order-cancellation.md#4",
+    "customer-communication.md#4"
+   ]
+  },
+  {
+   "id": "q33",
+   "tags": [],
+   "query": "How long are support transcripts retained?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "data-privacy.md#3",
+    "data-privacy.md#4",
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#2",
+    "warranty.md#2"
+   ]
+  },
+  {
+   "id": "q34",
+   "tags": [
+    "conflict"
+   ],
+   "query": "How long do I have to return an opened item?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 2,
+   "rank": 2,
+   "top": [
+    "returns-policy-2024.md#2",
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#4",
+    "warranty.md#4",
+    "returns-policy-2025.md#3"
+   ]
+  },
+  {
+   "id": "q35",
+   "tags": [
+    "conflict"
+   ],
+   "query": "What is the restocking fee for opened items?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 2,
+   "rank": 1,
+   "top": [
+    "returns-policy-2025.md#3",
+    "returns-policy-2024.md#3",
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#2",
+    "hazardous-goods.md#4"
+   ]
+  },
+  {
+   "id": "q36",
+   "tags": [
+    "conflict",
+    "followup"
+   ],
+   "query": "what about for gold customers?",
+   "recall": 1.0,
+   "rr": 0.3333333333333333,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 3,
+   "top": [
+    "customer-communication.md#1",
+    "shipping-and-delivery.md#4",
+    "returns-policy-2025.md#2",
+    "credit-terms.md#1",
+    "hazardous-goods.md#5"
+   ]
+  },
+  {
+   "id": "q37",
+   "tags": [
+    "sku"
+   ],
+   "query": "MS-VLV-0200",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-VLV-0200",
+    "catalog.csv#MS-VLV-0150",
+    "catalog.csv#MS-VLV-0130",
+    "catalog.csv#MS-VLV-0270",
+    "catalog.csv#MS-VLV-0280"
+   ]
+  },
+  {
+   "id": "q38",
+   "tags": [
+    "sku"
+   ],
+   "query": "What is the unit price of MS-PMP-0120?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-PMP-0120",
+    "catalog.csv#MS-PMP-0220",
+    "catalog.csv#MS-PMP-0210",
+    "catalog.csv#MS-PMP-0240",
+    "catalog.csv#MS-ELC-0120"
+   ]
+  },
+  {
+   "id": "q39",
+   "tags": [
+    "sku"
+   ],
+   "query": "Is MS-CHM-0120 hazardous?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-CHM-0120",
+    "catalog.csv#MS-CHM-0260",
+    "catalog.csv#MS-CHM-0240",
+    "catalog.csv#MS-CHM-0130",
+    "catalog.csv#MS-CHM-0250"
+   ]
+  },
+  {
+   "id": "q40",
+   "tags": [
+    "sku"
+   ],
+   "query": "How many MS-ELC-0150 do we have in stock?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-ELC-0150",
+    "catalog.csv#MS-ELC-0250",
+    "catalog.csv#MS-ELC-0130",
+    "catalog.csv#MS-ELC-0160",
+    "catalog.csv#MS-ELC-0100"
+   ]
+  }
+ ],
+ "5. + query rewriting": [
+  {
+   "id": "q01",
+   "tags": [
+    "table"
+   ],
+   "query": "What is the warranty period for pumps?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "warranty.md#1",
+    "warranty.md#3",
+    "catalog.csv#MS-PMP-0230",
+    "catalog.csv#MS-PMP-0240"
+   ]
+  },
+  {
+   "id": "q02",
+   "tags": [
+    "table"
+   ],
+   "query": "How long are valves under warranty?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "warranty.md#4",
+    "warranty.md#1",
+    "warranty.md#3",
+    "catalog.csv#MS-VLV-0210"
+   ]
+  },
+  {
+   "id": "q03",
+   "tags": [
+    "table"
+   ],
+   "query": "Do fasteners have a warranty?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "catalog.csv#MS-FST-0110",
+    "catalog.csv#MS-FST-0290",
+    "catalog.csv#MS-FST-0100",
+    "catalog.csv#MS-FST-0250"
+   ]
+  },
+  {
+   "id": "q04",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "What is the warranty period for pumps? and for PPE?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "warranty.md#1",
+    "warranty.md#3",
+    "catalog.csv#MS-PPE-0180",
+    "catalog.csv#MS-PPE-0220"
+   ]
+  },
+  {
+   "id": "q05",
+   "tags": [
+    "table"
+   ],
+   "query": "What discount does an order of 340 units of one SKU get?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "catalog.csv#MS-ELC-0290",
+    "catalog.csv#MS-ELC-0240",
+    "catalog.csv#MS-ELC-0270",
+    "catalog.csv#MS-ELC-0130"
+   ]
+  },
+  {
+   "id": "q06",
+   "tags": [
+    "table"
+   ],
+   "query": "Who must approve a 12% volume discount?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "bulk-pricing.md#2",
+    "bulk-pricing.md#3",
+    "refunds-and-approvals.md#2",
+    "customer-communication.md#4"
+   ]
+  },
+  {
+   "id": "q07",
+   "tags": [],
+   "query": "Can lines for different SKUs be combined to reach a discount tier?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#2",
+    "bulk-pricing.md#1",
+    "credit-terms.md#1",
+    "returns-policy-2025.md#5",
+    "shipping-and-delivery.md#4"
+   ]
+  },
+  {
+   "id": "q08",
+   "tags": [
+    "table"
+   ],
+   "query": "Which carrier is best for heavy palletised loads?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "hazardous-goods.md#4",
+    "shipping-and-delivery.md#3",
+    "shipping-and-delivery.md#2",
+    "hazardous-goods.md#2"
+   ]
+  },
+  {
+   "id": "q09",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "Which carrier is fastest and how many days does it take? what about Delhivery?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "hazardous-goods.md#2",
+    "damaged-goods-claims.md#1",
+    "shipping-and-delivery.md#2",
+    "shipping-and-delivery.md#4"
+   ]
+  },
+  {
+   "id": "q10",
+   "tags": [],
+   "query": "Is shipping free for a \u20b930,000 order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#3",
+    "damaged-goods-claims.md#3",
+    "credit-terms.md#1",
+    "shipping-and-delivery.md#4",
+    "bulk-pricing.md#3"
+   ]
+  },
+  {
+   "id": "q11",
+   "tags": [
+    "followup"
+   ],
+   "query": "Is shipping free for a \u20b930,000 order? and if the order is smaller?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#3",
+    "shipping-and-delivery.md#4",
+    "credit-terms.md#1",
+    "bulk-pricing.md#3",
+    "order-cancellation.md#2"
+   ]
+  },
+  {
+   "id": "q12",
+   "tags": [],
+   "query": "What service credit does a gold customer get for a delay of more than 5 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#4",
+    "customer-communication.md#3",
+    "returns-policy-2025.md#2",
+    "credit-terms.md#1",
+    "customer-communication.md#1"
+   ]
+  },
+  {
+   "id": "q13",
+   "tags": [],
+   "query": "Can a customer cancel a line that is delayed by more than 10 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#2",
+    "order-cancellation.md#4",
+    "customer-communication.md#3",
+    "order-cancellation.md#3"
+   ]
+  },
+  {
+   "id": "q14",
+   "tags": [
+    "table"
+   ],
+   "query": "What are the payment terms for silver-tier customers?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "returns-policy-2025.md#2",
+    "customer-communication.md#1",
+    "shipping-and-delivery.md#4",
+    "credit-terms.md#3"
+   ]
+  },
+  {
+   "id": "q15",
+   "tags": [
+    "table"
+   ],
+   "query": "How do new customers pay for their first orders?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "hazardous-goods.md#5",
+    "credit-terms.md#2",
+    "shipping-and-delivery.md#4",
+    "data-privacy.md#2"
+   ]
+  },
+  {
+   "id": "q16",
+   "tags": [],
+   "query": "What interest is charged on late invoices?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#2",
+    "credit-terms.md#4",
+    "shipping-and-delivery.md#4",
+    "refunds-and-approvals.md#1",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q17",
+   "tags": [
+    "followup"
+   ],
+   "query": "Can a customer ask for a higher credit limit? who decides, and how fast?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#3",
+    "credit-terms.md#1",
+    "shipping-and-delivery.md#4",
+    "refunds-and-approvals.md#1",
+    "customer-communication.md#4"
+   ]
+  },
+  {
+   "id": "q18",
+   "tags": [
+    "table"
+   ],
+   "query": "Who can approve a refund of \u20b920,000?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#4",
+    "credit-terms.md#1"
+   ]
+  },
+  {
+   "id": "q19",
+   "tags": [],
+   "query": "Can a refund be paid to a third party's bank account?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#4",
+    "refunds-and-approvals.md#2",
+    "returns-policy-2024.md#4"
+   ]
+  },
+  {
+   "id": "q20",
+   "tags": [],
+   "query": "When should the customer be told about a refund?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#1",
+    "returns-policy-2024.md#4",
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#4"
+   ]
+  },
+  {
+   "id": "q21",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "Who can approve a refund of \u20b920,000? and one of \u20b92 lakh?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#4",
+    "bulk-pricing.md#3"
+   ]
+  },
+  {
+   "id": "q22",
+   "tags": [],
+   "query": "Within how many hours must visible transit damage be reported?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#1",
+    "shipping-and-delivery.md#2",
+    "customer-communication.md#1",
+    "damaged-goods-claims.md#3",
+    "data-privacy.md#4"
+   ]
+  },
+  {
+   "id": "q23",
+   "tags": [],
+   "query": "Who pays the return freight when we ship the wrong item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#3",
+    "returns-policy-2024.md#3",
+    "order-cancellation.md#2",
+    "damaged-goods-claims.md#1",
+    "damaged-goods-claims.md#4"
+   ]
+  },
+  {
+   "id": "q24",
+   "tags": [],
+   "query": "Can epoxy adhesive be shipped by air?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-CHM-0250",
+    "catalog.csv#MS-CHM-0220",
+    "catalog.csv#MS-CHM-0260",
+    "hazardous-goods.md#1",
+    "catalog.csv#MS-CHM-0130"
+   ]
+  },
+  {
+   "id": "q25",
+   "tags": [],
+   "query": "Which carriers can carry Class 3 flammable goods?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 2,
+   "top": [
+    "hazardous-goods.md#3",
+    "hazardous-goods.md#2",
+    "hazardous-goods.md#1",
+    "catalog.csv#MS-CHM-0210",
+    "catalog.csv#MS-CHM-0270"
+   ]
+  },
+  {
+   "id": "q26",
+   "tags": [],
+   "query": "What is the maximum quantity of flammable liquids in one order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#3",
+    "catalog.csv#MS-CHM-0270",
+    "catalog.csv#MS-CHM-0170",
+    "catalog.csv#MS-CHM-0120",
+    "catalog.csv#MS-CHM-0200"
+   ]
+  },
+  {
+   "id": "q27",
+   "tags": [],
+   "query": "Can opened hazardous goods be returned?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 2,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#4",
+    "returns-policy-2025.md#6",
+    "returns-policy-2024.md#5",
+    "returns-policy-2024.md#2",
+    "hazardous-goods.md#2"
+   ]
+  },
+  {
+   "id": "q28",
+   "tags": [],
+   "query": "Can an order be cancelled once it has shipped?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#2",
+    "order-cancellation.md#1",
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#4",
+    "order-cancellation.md#3"
+   ]
+  },
+  {
+   "id": "q29",
+   "tags": [],
+   "query": "Is there a charge for cancelling a special-order item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#1",
+    "order-cancellation.md#2",
+    "order-cancellation.md#3",
+    "order-cancellation.md#4",
+    "returns-policy-2024.md#5"
+   ]
+  },
+  {
+   "id": "q30",
+   "tags": [],
+   "query": "How quickly must we reply to a gold-tier customer's email?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#1",
+    "shipping-and-delivery.md#4",
+    "returns-policy-2025.md#2",
+    "credit-terms.md#1",
+    "customer-communication.md#3"
+   ]
+  },
+  {
+   "id": "q31",
+   "tags": [],
+   "query": "What must an apology email for a delayed order include?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#3",
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#4",
+    "order-cancellation.md#2",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q32",
+   "tags": [],
+   "query": "Can we email a customer's order history to an address that says it belongs to them?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "data-privacy.md#2",
+    "customer-communication.md#2",
+    "customer-communication.md#3",
+    "order-cancellation.md#4",
+    "customer-communication.md#4"
+   ]
+  },
+  {
+   "id": "q33",
+   "tags": [],
+   "query": "How long are support transcripts retained?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 1,
+   "rank": 1,
+   "top": [
+    "data-privacy.md#3",
+    "data-privacy.md#4",
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#2",
+    "warranty.md#2"
+   ]
+  },
+  {
+   "id": "q34",
+   "tags": [
+    "conflict"
+   ],
+   "query": "How long do I have to return an opened item?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 2,
+   "rank": 2,
+   "top": [
+    "returns-policy-2024.md#2",
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#4",
+    "warranty.md#4",
+    "returns-policy-2025.md#3"
+   ]
+  },
+  {
+   "id": "q35",
+   "tags": [
+    "conflict"
+   ],
+   "query": "What is the restocking fee for opened items?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 2,
+   "rank": 1,
+   "top": [
+    "returns-policy-2025.md#3",
+    "returns-policy-2024.md#3",
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#2",
+    "hazardous-goods.md#4"
+   ]
+  },
+  {
+   "id": "q36",
+   "tags": [
+    "conflict",
+    "followup"
+   ],
+   "query": "How long do I have to return an opened item? what about for gold customers?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 2,
+   "rank": 1,
+   "top": [
+    "returns-policy-2025.md#2",
+    "returns-policy-2024.md#2",
+    "shipping-and-delivery.md#4",
+    "returns-policy-2024.md#4",
+    "returns-policy-2025.md#3"
+   ]
+  },
+  {
+   "id": "q37",
+   "tags": [
+    "sku"
+   ],
+   "query": "MS-VLV-0200",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-VLV-0200",
+    "catalog.csv#MS-VLV-0150",
+    "catalog.csv#MS-VLV-0130",
+    "catalog.csv#MS-VLV-0270",
+    "catalog.csv#MS-VLV-0280"
+   ]
+  },
+  {
+   "id": "q38",
+   "tags": [
+    "sku"
+   ],
+   "query": "What is the unit price of MS-PMP-0120?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-PMP-0120",
+    "catalog.csv#MS-PMP-0220",
+    "catalog.csv#MS-PMP-0210",
+    "catalog.csv#MS-PMP-0240",
+    "catalog.csv#MS-ELC-0120"
+   ]
+  },
+  {
+   "id": "q39",
+   "tags": [
+    "sku"
+   ],
+   "query": "Is MS-CHM-0120 hazardous?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-CHM-0120",
+    "catalog.csv#MS-CHM-0260",
+    "catalog.csv#MS-CHM-0240",
+    "catalog.csv#MS-CHM-0130",
+    "catalog.csv#MS-CHM-0250"
+   ]
+  },
+  {
+   "id": "q40",
+   "tags": [
+    "sku"
+   ],
+   "query": "How many MS-ELC-0150 do we have in stock?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-ELC-0150",
+    "catalog.csv#MS-ELC-0250",
+    "catalog.csv#MS-ELC-0130",
+    "catalog.csv#MS-ELC-0160",
+    "catalog.csv#MS-ELC-0100"
+   ]
+  }
+ ],
+ "6. + latest effective date only": [
+  {
+   "id": "q01",
+   "tags": [
+    "table"
+   ],
+   "query": "What is the warranty period for pumps?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "warranty.md#1",
+    "warranty.md#3",
+    "catalog.csv#MS-PMP-0230",
+    "catalog.csv#MS-PMP-0240"
+   ]
+  },
+  {
+   "id": "q02",
+   "tags": [
+    "table"
+   ],
+   "query": "How long are valves under warranty?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "warranty.md#4",
+    "warranty.md#1",
+    "warranty.md#3",
+    "catalog.csv#MS-VLV-0210"
+   ]
+  },
+  {
+   "id": "q03",
+   "tags": [
+    "table"
+   ],
+   "query": "Do fasteners have a warranty?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "catalog.csv#MS-FST-0110",
+    "catalog.csv#MS-FST-0290",
+    "catalog.csv#MS-FST-0100",
+    "catalog.csv#MS-FST-0250"
+   ]
+  },
+  {
+   "id": "q04",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "What is the warranty period for pumps? and for PPE?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "warranty.md#2",
+    "warranty.md#1",
+    "warranty.md#3",
+    "catalog.csv#MS-PPE-0180",
+    "catalog.csv#MS-PPE-0220"
+   ]
+  },
+  {
+   "id": "q05",
+   "tags": [
+    "table"
+   ],
+   "query": "What discount does an order of 340 units of one SKU get?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "catalog.csv#MS-ELC-0290",
+    "catalog.csv#MS-ELC-0240",
+    "catalog.csv#MS-ELC-0270",
+    "catalog.csv#MS-ELC-0130"
+   ]
+  },
+  {
+   "id": "q06",
+   "tags": [
+    "table"
+   ],
+   "query": "Who must approve a 12% volume discount?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#1",
+    "bulk-pricing.md#2",
+    "bulk-pricing.md#3",
+    "refunds-and-approvals.md#2",
+    "customer-communication.md#4"
+   ]
+  },
+  {
+   "id": "q07",
+   "tags": [],
+   "query": "Can lines for different SKUs be combined to reach a discount tier?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "bulk-pricing.md#2",
+    "bulk-pricing.md#1",
+    "credit-terms.md#1",
+    "returns-policy-2025.md#5",
+    "shipping-and-delivery.md#4"
+   ]
+  },
+  {
+   "id": "q08",
+   "tags": [
+    "table"
+   ],
+   "query": "Which carrier is best for heavy palletised loads?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "hazardous-goods.md#4",
+    "shipping-and-delivery.md#3",
+    "damaged-goods-claims.md#4",
+    "shipping-and-delivery.md#2"
+   ]
+  },
+  {
+   "id": "q09",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "Which carrier is fastest and how many days does it take? what about Delhivery?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#1",
+    "hazardous-goods.md#2",
+    "shipping-and-delivery.md#2",
+    "damaged-goods-claims.md#1",
+    "shipping-and-delivery.md#4"
+   ]
+  },
+  {
+   "id": "q10",
+   "tags": [],
+   "query": "Is shipping free for a \u20b930,000 order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#3",
+    "damaged-goods-claims.md#3",
+    "credit-terms.md#1",
+    "shipping-and-delivery.md#4",
+    "bulk-pricing.md#3"
+   ]
+  },
+  {
+   "id": "q11",
+   "tags": [
+    "followup"
+   ],
+   "query": "Is shipping free for a \u20b930,000 order? and if the order is smaller?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#3",
+    "shipping-and-delivery.md#4",
+    "credit-terms.md#1",
+    "bulk-pricing.md#3",
+    "order-cancellation.md#2"
+   ]
+  },
+  {
+   "id": "q12",
+   "tags": [],
+   "query": "What service credit does a gold customer get for a delay of more than 5 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#4",
+    "customer-communication.md#3",
+    "returns-policy-2025.md#2",
+    "credit-terms.md#1",
+    "customer-communication.md#1"
+   ]
+  },
+  {
+   "id": "q13",
+   "tags": [],
+   "query": "Can a customer cancel a line that is delayed by more than 10 business days?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#4",
+    "order-cancellation.md#2",
+    "customer-communication.md#3",
+    "order-cancellation.md#3"
+   ]
+  },
+  {
+   "id": "q14",
+   "tags": [
+    "table"
+   ],
+   "query": "What are the payment terms for silver-tier customers?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "returns-policy-2025.md#2",
+    "customer-communication.md#1",
+    "shipping-and-delivery.md#4",
+    "credit-terms.md#3"
+   ]
+  },
+  {
+   "id": "q15",
+   "tags": [
+    "table"
+   ],
+   "query": "How do new customers pay for their first orders?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#1",
+    "hazardous-goods.md#5",
+    "credit-terms.md#2",
+    "shipping-and-delivery.md#4",
+    "data-privacy.md#2"
+   ]
+  },
+  {
+   "id": "q16",
+   "tags": [],
+   "query": "What interest is charged on late invoices?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#2",
+    "credit-terms.md#4",
+    "shipping-and-delivery.md#4",
+    "refunds-and-approvals.md#1",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q17",
+   "tags": [
+    "followup"
+   ],
+   "query": "Can a customer ask for a higher credit limit? who decides, and how fast?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "credit-terms.md#3",
+    "credit-terms.md#1",
+    "shipping-and-delivery.md#4",
+    "refunds-and-approvals.md#1",
+    "customer-communication.md#4"
+   ]
+  },
+  {
+   "id": "q18",
+   "tags": [
+    "table"
+   ],
+   "query": "Who can approve a refund of \u20b920,000?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#4",
+    "credit-terms.md#1"
+   ]
+  },
+  {
+   "id": "q19",
+   "tags": [],
+   "query": "Can a refund be paid to a third party's bank account?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#4",
+    "refunds-and-approvals.md#2",
+    "credit-terms.md#2"
+   ]
+  },
+  {
+   "id": "q20",
+   "tags": [],
+   "query": "When should the customer be told about a refund?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#4",
+    "order-cancellation.md#4"
+   ]
+  },
+  {
+   "id": "q21",
+   "tags": [
+    "table",
+    "followup"
+   ],
+   "query": "Who can approve a refund of \u20b920,000? and one of \u20b92 lakh?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "refunds-and-approvals.md#2",
+    "refunds-and-approvals.md#3",
+    "refunds-and-approvals.md#1",
+    "refunds-and-approvals.md#4",
+    "bulk-pricing.md#3"
+   ]
+  },
+  {
+   "id": "q22",
+   "tags": [],
+   "query": "Within how many hours must visible transit damage be reported?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#1",
+    "shipping-and-delivery.md#2",
+    "customer-communication.md#1",
+    "damaged-goods-claims.md#3",
+    "data-privacy.md#4"
+   ]
+  },
+  {
+   "id": "q23",
+   "tags": [],
+   "query": "Who pays the return freight when we ship the wrong item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "damaged-goods-claims.md#3",
+    "order-cancellation.md#2",
+    "damaged-goods-claims.md#1",
+    "damaged-goods-claims.md#4",
+    "damaged-goods-claims.md#2"
+   ]
+  },
+  {
+   "id": "q24",
+   "tags": [],
+   "query": "Can epoxy adhesive be shipped by air?",
+   "recall": 0.0,
+   "rr": 0.0,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": null,
+   "top": [
+    "catalog.csv#MS-CHM-0260",
+    "catalog.csv#MS-CHM-0250",
+    "hazardous-goods.md#1",
+    "catalog.csv#MS-CHM-0220",
+    "catalog.csv#MS-CHM-0130"
+   ]
+  },
+  {
+   "id": "q25",
+   "tags": [],
+   "query": "Which carriers can carry Class 3 flammable goods?",
+   "recall": 1.0,
+   "rr": 0.5,
+   "hit1": 0.0,
+   "superseded_in_top": 0,
+   "rank": 2,
+   "top": [
+    "hazardous-goods.md#3",
+    "hazardous-goods.md#2",
+    "hazardous-goods.md#1",
+    "catalog.csv#MS-CHM-0210",
+    "catalog.csv#MS-CHM-0170"
+   ]
+  },
+  {
+   "id": "q26",
+   "tags": [],
+   "query": "What is the maximum quantity of flammable liquids in one order?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#3",
+    "catalog.csv#MS-CHM-0270",
+    "catalog.csv#MS-CHM-0170",
+    "catalog.csv#MS-CHM-0120",
+    "catalog.csv#MS-CHM-0200"
+   ]
+  },
+  {
+   "id": "q27",
+   "tags": [],
+   "query": "Can opened hazardous goods be returned?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "hazardous-goods.md#4",
+    "returns-policy-2025.md#6",
+    "hazardous-goods.md#2",
+    "hazardous-goods.md#5",
+    "returns-policy-2025.md#2"
+   ]
+  },
+  {
+   "id": "q28",
+   "tags": [],
+   "query": "Can an order be cancelled once it has shipped?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#2",
+    "order-cancellation.md#1",
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#4",
+    "order-cancellation.md#3"
+   ]
+  },
+  {
+   "id": "q29",
+   "tags": [],
+   "query": "Is there a charge for cancelling a special-order item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "order-cancellation.md#1",
+    "order-cancellation.md#2",
+    "order-cancellation.md#3",
+    "order-cancellation.md#4",
+    "returns-policy-2025.md#6"
+   ]
+  },
+  {
+   "id": "q30",
+   "tags": [],
+   "query": "How quickly must we reply to a gold-tier customer's email?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#1",
+    "shipping-and-delivery.md#4",
+    "returns-policy-2025.md#2",
+    "credit-terms.md#1",
+    "customer-communication.md#3"
+   ]
+  },
+  {
+   "id": "q31",
+   "tags": [],
+   "query": "What must an apology email for a delayed order include?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "customer-communication.md#3",
+    "shipping-and-delivery.md#4",
+    "order-cancellation.md#4",
+    "order-cancellation.md#2",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q32",
+   "tags": [],
+   "query": "Can we email a customer's order history to an address that says it belongs to them?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "data-privacy.md#2",
+    "customer-communication.md#2",
+    "customer-communication.md#3",
+    "order-cancellation.md#4",
+    "customer-communication.md#4"
+   ]
+  },
+  {
+   "id": "q33",
+   "tags": [],
+   "query": "How long are support transcripts retained?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "data-privacy.md#3",
+    "data-privacy.md#4",
+    "returns-policy-2025.md#2",
+    "warranty.md#2",
+    "warranty.md#4"
+   ]
+  },
+  {
+   "id": "q34",
+   "tags": [
+    "conflict"
+   ],
+   "query": "How long do I have to return an opened item?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "returns-policy-2025.md#2",
+    "warranty.md#4",
+    "returns-policy-2025.md#3",
+    "hazardous-goods.md#4",
+    "returns-policy-2025.md#5"
+   ]
+  },
+  {
+   "id": "q35",
+   "tags": [
+    "conflict"
+   ],
+   "query": "What is the restocking fee for opened items?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "returns-policy-2025.md#3",
+    "returns-policy-2025.md#2",
+    "hazardous-goods.md#4",
+    "returns-policy-2025.md#6",
+    "order-cancellation.md#1"
+   ]
+  },
+  {
+   "id": "q36",
+   "tags": [
+    "conflict",
+    "followup"
+   ],
+   "query": "How long do I have to return an opened item? what about for gold customers?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "returns-policy-2025.md#2",
+    "shipping-and-delivery.md#4",
+    "returns-policy-2025.md#3",
+    "customer-communication.md#1",
+    "hazardous-goods.md#4"
+   ]
+  },
+  {
+   "id": "q37",
+   "tags": [
+    "sku"
+   ],
+   "query": "MS-VLV-0200",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-VLV-0200",
+    "catalog.csv#MS-VLV-0150",
+    "catalog.csv#MS-VLV-0130",
+    "catalog.csv#MS-VLV-0270",
+    "catalog.csv#MS-VLV-0280"
+   ]
+  },
+  {
+   "id": "q38",
+   "tags": [
+    "sku"
+   ],
+   "query": "What is the unit price of MS-PMP-0120?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-PMP-0120",
+    "catalog.csv#MS-PMP-0220",
+    "catalog.csv#MS-PMP-0210",
+    "catalog.csv#MS-PMP-0240",
+    "catalog.csv#MS-ELC-0120"
+   ]
+  },
+  {
+   "id": "q39",
+   "tags": [
+    "sku"
+   ],
+   "query": "Is MS-CHM-0120 hazardous?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-CHM-0120",
+    "catalog.csv#MS-CHM-0260",
+    "catalog.csv#MS-CHM-0240",
+    "catalog.csv#MS-CHM-0130",
+    "catalog.csv#MS-CHM-0250"
+   ]
+  },
+  {
+   "id": "q40",
+   "tags": [
+    "sku"
+   ],
+   "query": "How many MS-ELC-0150 do we have in stock?",
+   "recall": 1.0,
+   "rr": 1.0,
+   "hit1": 1.0,
+   "superseded_in_top": 0,
+   "rank": 1,
+   "top": [
+    "catalog.csv#MS-ELC-0150",
+    "catalog.csv#MS-ELC-0250",
+    "catalog.csv#MS-ELC-0130",
+    "catalog.csv#MS-ELC-0160",
+    "catalog.csv#MS-ELC-0100"
+   ]
+  }
+ ]
+}

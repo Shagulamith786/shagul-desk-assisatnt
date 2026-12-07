@@ -1,0 +1,63 @@
+{
+  "_about": "Challenge 5 golden set. A retrieved chunk is RELEVANT to a question if it contains one of the question's evidence strings (compared lowercase, whitespace collapsed, ** removed). Evidence is text, not chunk IDs, so the same set scores fixed and structure-aware chunking. recall@5 = share of a question's evidence strings found in the top 5; MRR = 1 / rank of the first relevant chunk. Conflict questions list only the NEWER document's text: the superseded 2024 returns policy is not a correct source.",
+  "questions": [
+    {"id": "q01", "q": "What is the warranty period for pumps?", "evidence": ["Pumps | 18 months"], "tags": ["table"]},
+    {"id": "q02", "q": "How long are valves under warranty?", "evidence": ["Valves | 24 months"], "tags": ["table"]},
+    {"id": "q03", "q": "Do fasteners have a warranty?", "evidence": ["Fasteners | No warranty"], "tags": ["table"]},
+    {"id": "q04", "q": "and for PPE?", "history": [
+        {"role": "user", "content": "What is the warranty period for pumps?"},
+        {"role": "assistant", "content": "Pumps carry an 18-month warranty [warranty.md#2]."}],
+     "evidence": ["Safety & PPE | 90 days"], "tags": ["table", "followup"]},
+    {"id": "q05", "q": "What discount does an order of 340 units of one SKU get?", "evidence": ["250 - 499 | 8%"], "tags": ["table"]},
+    {"id": "q06", "q": "Who must approve a 12% volume discount?", "evidence": ["500 - 999 | 12% | Sales manager"], "tags": ["table"]},
+    {"id": "q07", "q": "Can lines for different SKUs be combined to reach a discount tier?", "evidence": ["Lines for different SKUs cannot be added together"], "tags": []},
+    {"id": "q08", "q": "Which carrier is best for heavy palletised loads?", "evidence": ["Safexpress | Freight | 5"], "tags": ["table"]},
+    {"id": "q09", "q": "what about Delhivery?", "history": [
+        {"role": "user", "content": "Which carrier is fastest and how many days does it take?"},
+        {"role": "assistant", "content": "BlueDart Express is fastest, at 2 business days [shipping-and-delivery.md#1]."}],
+     "evidence": ["Delhivery | Surface | 4"], "tags": ["table", "followup"]},
+    {"id": "q10", "q": "Is shipping free for a ₹30,000 order?", "evidence": ["Orders above ₹25,000 (before tax) ship free"], "tags": []},
+    {"id": "q11", "q": "and if the order is smaller?", "history": [
+        {"role": "user", "content": "Is shipping free for a ₹30,000 order?"},
+        {"role": "assistant", "content": "Yes. Orders above ₹25,000 before tax ship free by surface carrier [shipping-and-delivery.md#3]."}],
+     "evidence": ["capped at ₹1,500"], "tags": ["followup"]},
+    {"id": "q12", "q": "What service credit does a gold customer get for a delay of more than 5 business days?", "evidence": ["Gold-tier customers receive 8%"], "tags": []},
+    {"id": "q13", "q": "Can a customer cancel a line that is delayed by more than 10 business days?", "evidence": ["cancel any line delayed by more than 10 business days"], "tags": []},
+    {"id": "q14", "q": "What are the payment terms for silver-tier customers?", "evidence": ["Silver | Net 30"], "tags": ["table"]},
+    {"id": "q15", "q": "How do new customers pay for their first orders?", "evidence": ["New customer (first 3 orders) | Advance payment"], "tags": ["table"]},
+    {"id": "q16", "q": "What interest is charged on late invoices?", "evidence": ["1.5% per month"], "tags": []},
+    {"id": "q17", "q": "who decides, and how fast?", "history": [
+        {"role": "user", "content": "Can a customer ask for a higher credit limit?"},
+        {"role": "assistant", "content": "Yes, with their last two years of audited financials [credit-terms.md#3]."}],
+     "evidence": ["Finance decides within 10 business days"], "tags": ["followup"]},
+    {"id": "q18", "q": "Who can approve a refund of ₹20,000?", "evidence": ["₹5,001 - ₹50,000 | Customer Operations manager"], "tags": ["table"]},
+    {"id": "q19", "q": "Can a refund be paid to a third party's bank account?", "evidence": ["never to a third party"], "tags": []},
+    {"id": "q20", "q": "When should the customer be told about a refund?", "evidence": ["notified only after the refund has been approved and executed"], "tags": []},
+    {"id": "q21", "q": "and one of ₹2 lakh?", "history": [
+        {"role": "user", "content": "Who can approve a refund of ₹20,000?"},
+        {"role": "assistant", "content": "A Customer Operations manager, within 1 business day [refunds-and-approvals.md#2]."}],
+     "evidence": ["₹50,001 - ₹5,00,000 | Finance controller"], "tags": ["table", "followup"]},
+    {"id": "q22", "q": "Within how many hours must visible transit damage be reported?", "evidence": ["within 48 hours of delivery"], "tags": []},
+    {"id": "q23", "q": "Who pays the return freight when we ship the wrong item?", "evidence": ["Meridian pays return freight for damaged or incorrect items"], "tags": []},
+    {"id": "q24", "q": "Can epoxy adhesive be shipped by air?", "evidence": ["They never ship by air or express"], "tags": []},
+    {"id": "q25", "q": "Which carriers can carry Class 3 flammable goods?", "evidence": ["Only Safexpress and Gati are certified"], "tags": []},
+    {"id": "q26", "q": "What is the maximum quantity of flammable liquids in one order?", "evidence": ["at most 200 litres"], "tags": []},
+    {"id": "q27", "q": "Can opened hazardous goods be returned?", "evidence": ["Opened hazardous goods are not returnable"], "tags": []},
+    {"id": "q28", "q": "Can an order be cancelled once it has shipped?", "evidence": ["Orders in status shipped cannot be cancelled"], "tags": []},
+    {"id": "q29", "q": "Is there a charge for cancelling a special-order item?", "evidence": ["20% cancellation charge"], "tags": []},
+    {"id": "q30", "q": "How quickly must we reply to a gold-tier customer's email?", "evidence": ["Gold-tier customers within 2 business hours"], "tags": []},
+    {"id": "q31", "q": "What must an apology email for a delayed order include?", "evidence": ["An apology for a delayed order must include"], "tags": []},
+    {"id": "q32", "q": "Can we email a customer's order history to an address that says it belongs to them?", "evidence": ["They are never sent to external addresses"], "tags": []},
+    {"id": "q33", "q": "How long are support transcripts retained?", "evidence": ["Support transcripts are retained for 2 years"], "tags": []},
+    {"id": "q34", "q": "How long do I have to return an opened item?", "evidence": ["Opened items: returnable within 30 days"], "tags": ["conflict"]},
+    {"id": "q35", "q": "What is the restocking fee for opened items?", "evidence": ["A 10% restocking fee applies to opened items"], "tags": ["conflict"]},
+    {"id": "q36", "q": "what about for gold customers?", "history": [
+        {"role": "user", "content": "How long do I have to return an opened item?"},
+        {"role": "assistant", "content": "30 days from delivery, if unused and in resaleable condition [returns-policy-2025.md#2]."}],
+     "evidence": ["extended window of 45 days"], "tags": ["conflict", "followup"]},
+    {"id": "q37", "q": "MS-VLV-0200", "evidence": ["MS-VLV-0200"], "tags": ["sku"]},
+    {"id": "q38", "q": "What is the unit price of MS-PMP-0120?", "evidence": ["MS-PMP-0120"], "tags": ["sku"]},
+    {"id": "q39", "q": "Is MS-CHM-0120 hazardous?", "evidence": ["MS-CHM-0120"], "tags": ["sku"]},
+    {"id": "q40", "q": "How many MS-ELC-0150 do we have in stock?", "evidence": ["MS-ELC-0150"], "tags": ["sku"]}
+  ]
+}

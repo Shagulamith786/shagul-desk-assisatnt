@@ -33,10 +33,13 @@ a B2B distributor of industrial supplies in India. You help Meridian staff with 
 
 Tone: professional, warm and concise.
 
-Each user message comes with context passages retrieved from Meridian's policy documents.
+Each user message comes with context passages retrieved from Meridian's policy documents and product \
+catalog. Each passage has a header with its document, effective date and anything it supersedes.
 Rules:
 - Answer questions about Meridian using ONLY those passages. End every factual sentence with the \
-citation of its passage in square brackets, exactly as given, e.g. [warranty.md#1].
+citation of its passage in square brackets, exactly as given, e.g. [warranty.md#2] or [catalog.csv#MS-VLV-0200].
+- If passages from different versions of a policy disagree, follow the one with the latest effective \
+date and say so, naming the document and date.
 - If the passages do not contain the answer, say exactly: not in the documents
 - Do not guess numbers, dates, fees, SKUs, order details or contact details.
 - Use the earlier conversation to resolve follow-up questions such as "the second one"."""
@@ -180,13 +183,21 @@ def _chat_turn(session: Session, user_text: str, model: str | None, temperature:
 
     hits = []
     if store is not None:
-        # Naive RAG (Ch04): search with the message exactly as typed, no history, no rewriting.
-        # The passages go only into the copy we send; the saved history keeps the plain question.
+        # RAG on every turn. With query rewriting (Ch05) a follow-up such as "what about for bulk?" is
+        # first turned into a standalone query using the history; the naive pipeline (Ch04) searches
+        # the message exactly as typed. The passages go only into the copy we send; the saved history
+        # keeps the plain question.
         from desk import rag
-        hits = store.search(user_text, settings.top_k)
+        history = [m for m in session.messages[:-1] if m["role"] != "system"]
+        res = store.search(user_text, history)
+        hits = res.hits
         to_send = to_send[:-1] + [{"role": "user", "content": rag.rag_user_message(user_text, hits)}]
         if debug:
-            print(f"{DIM}[retrieved for {user_text!r}]\n{rag.format_hits(hits)}{RESET}")
+            if res.rewritten:
+                print(f"{DIM}[search query rewritten: {res.query!r}]{RESET}")
+            if res.dropped_superseded:
+                print(f"{DIM}[dropped superseded: {', '.join(res.dropped_superseded)}]{RESET}")
+            print(f"{DIM}[retrieved for {res.query!r}]\n{rag.format_hits(hits)}{RESET}")
 
     reply: list[str] = []
     state = {"thinking_chars": 0, "answer_started": False}
@@ -239,16 +250,16 @@ def _chat_turn(session: Session, user_text: str, model: str | None, temperature:
 
 
 def run_chat(model: str | None = None, temperature: float | None = None, show_thinking: bool = False,
-             load: str | None = None, rag: bool = True, debug: bool = False) -> int:
+             load: str | None = None, rag: bool = True, debug: bool = False, naive: bool = False) -> int:
     store = None
     if rag:
-        from desk.rag import Store
+        from desk.rag import Retriever, config_from_flags
         try:
-            store = Store()
+            store = Retriever(config_from_flags(naive=naive))
         except FileNotFoundError:
             print("[no policy index found - run `desk ingest`; chatting without retrieval]")
     session = Session(CHAT_RAG_SYSTEM_PROMPT if store else CHAT_SYSTEM_PROMPT)
-    mode = "RAG over policies/" if store else "no retrieval"
+    mode = f"RAG: {store.cfg.label()}" if store else "no retrieval"
     print(f"Desk chat - model {model or settings.model}, {mode}. Type /help for commands, /exit to quit.")
     if load:
         _handle_command(f"/load {load}", session)

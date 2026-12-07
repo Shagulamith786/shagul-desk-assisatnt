@@ -35,8 +35,13 @@ class Settings:
     # Challenge 4: naive RAG
     chunk_tokens: int = int(os.getenv("DESK_CHUNK_TOKENS", "500"))
     chunk_overlap: int = int(os.getenv("DESK_CHUNK_OVERLAP", "50"))
-    top_k: int = int(os.getenv("DESK_TOP_K", "4"))
+    top_k: int = int(os.getenv("DESK_TOP_K", "5"))
     vector_dir: Path = ROOT / "vectorstore"
+    # Challenge 5: advanced RAG
+    chunking: str = os.getenv("DESK_CHUNKING", "structure")                 # fixed | structure
+    max_section_tokens: int = int(os.getenv("DESK_MAX_SECTION_TOKENS", "600"))
+    rerank_model: str = os.getenv("DESK_RERANK_MODEL", "ms-marco-MiniLM-L-12-v2")
+    rewrite_mode: str = os.getenv("DESK_REWRITE", "concat")                  # concat | llm
 
 
 settings = Settings()
