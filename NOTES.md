@@ -216,7 +216,11 @@ Subset columns are recall@5. Runtime for all six pipelines: 95 s.
 ### Done when
 - [x] Ablation table exists; **recall@5 0.975 ≥ 0.85**
 - [x] Exact SKU lookup: SKU-subset recall 1.00. `MS-PMP-0120` → `catalog.csv#MS-PMP-0120` at rank 1; the Ch04 pipeline returned `catalog.csv#6` (a block of 20 products), `customer-communication.md`, …
-- [x] Contradictory-policy question answered from the newer document. "How long do I have to return an opened item, and is there a restocking fee?" → all five `returns-policy-2024.md` chunks dropped as superseded; top 2 = `returns-policy-2025.md#2` (0.97) and `#3` (0.94); answer: *"You have 30 days to return an opened item if it is unused and in resellable condition with original packaging [returns-policy-2025.md#2]. A 10% restocking fee applies to opened items, but this fee is waived if you choose..."* (120 s). In Ch04 the same kind of question got "15 days" from the 2024 policy. Whether the answer explicitly says the 2025 policy supersedes 2024 is being re-checked (my first run truncated the output).
+- [x] Contradictory-policy question answered from the newer document, **and the answer says so**
+  - "How long do I have to return an opened item, and is there a restocking fee?" All five `returns-policy-2024.md` chunks were dropped as superseded; top 2 were `returns-policy-2025.md#2` (0.97) and `#3` (0.94).
+  - Model answer (113 s): *"You have 30 days to return an opened item [returns-policy-2025.md#2], and there is a 10% restocking fee for opened items [returns-policy-2025.md#3]."* Correct, and in Ch04 the same kind of question got "15 days" from the 2024 policy.
+  - But the model **did not say** it used the newer policy, even though the prompt tells it to. qwen3:4b ignores that instruction.
+  - Fix in code, not the prompt: `rag.supersession_note()` appends *"Source note: answered from returns-policy-2025.md (effective 2025-10-01), which supersedes returns-policy-2024.md; the older document was not used."* whenever superseded chunks were dropped and the answer cites the newer document (CLI and web UI). The statement is now guaranteed, not hoped for.
 
 ### Break it
 - [x] **"Where is order MS-10422 right now?"**

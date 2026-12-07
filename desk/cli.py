@@ -100,6 +100,9 @@ def ask_cmd(question: str, model: str | None, temperature: float | None,
         print(f"error: {e}", file=sys.stderr)
         return 1
     print(a.text)
+    note = rag.supersession_note(a.text, res)
+    if note:
+        print("\n" + note)
     print("\n" + "─" * 60)
     print("sources: " + ", ".join(f"{h.chunk.id} ({h.score:.2f})" for h in hits))
     for problem in rag.check_citations(a.text, hits):

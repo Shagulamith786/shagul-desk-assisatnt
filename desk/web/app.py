@@ -125,7 +125,8 @@ def ask(body: AskIn) -> dict:
         a = complete(msgs, temperature=0 if body.temperature is None else body.temperature, log=lambda _m: None)
     except LLMError as e:
         raise HTTPException(502, str(e))
-    return {"answer": a.text, "hits": [_hit(h) for h in res.hits], "query": res.query,
+    note = rag.supersession_note(a.text, res)
+    return {"answer": a.text + (f"\n\n{note}" if note else ""), "hits": [_hit(h) for h in res.hits], "query": res.query,
             "dropped_superseded": res.dropped_superseded, "citation_problems": rag.check_citations(a.text, res.hits),
             "usage": _usage(a), "pipeline": body.config().label()}
 
@@ -264,6 +265,10 @@ def chat_message(sid: str, body: ChatIn) -> StreamingResponse:
 
             usage = stream_chat(to_send, on_token, on_thinking, temperature=body.temperature, log=lambda _m: None)
             answer = "".join(reply).strip()
+            note = rag.supersession_note(answer, res) if use_rag else ""
+            if note:
+                events.put(("token", {"text": "\n\n" + note}))
+                answer += "\n\n" + note
             s.messages.append({"role": "assistant", "content": answer})
             s.turns += 1
             s.total_in += usage.input_tokens

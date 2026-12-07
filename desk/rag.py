@@ -541,6 +541,26 @@ def check_citations(answer: str, hits: list[Hit]) -> list[str]:
     return [f"cites {c}, which was not retrieved" for c in cited if c not in allowed]
 
 
+def supersession_note(answer: str, res: RetrievalResult) -> str:
+    """If superseded chunks were dropped and the answer cites the newer document, say so explicitly.
+
+    The prompt asks the model to mention it, but qwen3:4b mostly doesn't, so the guarantee lives in
+    code: "answered from the newer document, and the answer says so" (Ch05 Done when).
+    """
+    if not res.dropped_superseded or NOT_FOUND in answer.lower():
+        return ""
+    cited = {c.split("#")[0] for c in CITATION_RE.findall(answer)}
+    by_source = {h.chunk.source: h.chunk for h in res.hits}
+    notes = []
+    for newer in sorted(cited & set(by_source)):
+        older = sorted({d.split("#")[0] for d in res.dropped_superseded})
+        c = by_source[newer]
+        if c.effective_date:
+            notes.append(f"Source note: answered from {newer} (effective {c.effective_date}), which supersedes "
+                         f"{', '.join(older)}; the older document was not used.")
+    return "\n".join(notes)
+
+
 def _preview(c: Chunk) -> str:
     body = c.text.split("\n", 2)[-1] if c.text.startswith("Document:") else c.text
     return " ".join(body.split())
