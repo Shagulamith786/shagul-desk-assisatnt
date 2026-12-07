@@ -58,22 +58,11 @@ def _call(client: ollama.Client, model: str, question: str, temperature: float |
     )
 
 
-def ask(question: str, model: str | None = None, temperature: float | None = None,
-        log=print) -> Answer:
-    model = model or settings.model
-    client = ollama.Client(host=settings.ollama_host, timeout=settings.timeout_seconds)
-    start = time.perf_counter()
-
+def _with_retries(call, log=print):
+    """Run call() with exponential backoff on retryable errors (429/5xx, connection, timeout)."""
     for attempt in range(1, settings.max_retries + 1):
         try:
-            resp = _call(client, model, question, temperature)
-            return Answer(
-                text=_strip_thinking(resp.message.content or ""),
-                input_tokens=resp.prompt_eval_count or 0,
-                output_tokens=resp.eval_count or 0,
-                latency_s=time.perf_counter() - start,
-                attempts=attempt,
-            )
+            return call(), attempt
         except ollama.ResponseError as e:
             if e.status_code not in RETRYABLE_STATUS:
                 raise LLMError(f"model error {e.status_code}: {e.error}") from None
@@ -88,8 +77,52 @@ def ask(question: str, model: str | None = None, temperature: float | None = Non
         wait = 2 ** (attempt - 1)  # 1s, 2s, 4s ...
         log(f"[retry] attempt {attempt} failed: {reason}. Retrying in {wait}s...")
         time.sleep(wait)
-
     raise LLMError("unreachable")
+
+
+def ask(question: str, model: str | None = None, temperature: float | None = None,
+        log=print) -> Answer:
+    model = model or settings.model
+    client = ollama.Client(host=settings.ollama_host, timeout=settings.timeout_seconds)
+    start = time.perf_counter()
+    resp, attempts = _with_retries(lambda: _call(client, model, question, temperature), log)
+    return Answer(
+        text=_strip_thinking(resp.message.content or ""),
+        input_tokens=resp.prompt_eval_count or 0,
+        output_tokens=resp.eval_count or 0,
+        latency_s=time.perf_counter() - start,
+        attempts=attempts,
+    )
+
+
+# --------------------------------------------------------------------------- Challenge 3: structured output
+
+def chat_json(messages: list[dict], schema: dict, model: str | None = None,
+              temperature: float | None = 0, log=print) -> Answer:
+    """One non-streaming call whose output is constrained to `schema` (Ollama's JSON-schema mode).
+
+    The reply text is the raw JSON string; validating it is the caller's job.
+    """
+    model = model or settings.model
+    client = ollama.Client(host=settings.ollama_host, timeout=settings.extract_timeout_seconds)
+    options = {"num_ctx": settings.num_ctx}
+    if temperature is not None:
+        options["temperature"] = temperature
+
+    def call():
+        if os.getenv("DESK_SIMULATE_429") == "1":
+            raise ollama.ResponseError("simulated rate limit", 429)
+        return client.chat(model=model, messages=messages, format=schema, think=False, options=options)
+
+    start = time.perf_counter()
+    resp, attempts = _with_retries(call, log)
+    return Answer(
+        text=_strip_thinking(resp.message.content or ""),
+        input_tokens=resp.prompt_eval_count or 0,
+        output_tokens=resp.eval_count or 0,
+        latency_s=time.perf_counter() - start,
+        attempts=attempts,
+    )
 
 
 # --------------------------------------------------------------------------- Challenge 2: streaming

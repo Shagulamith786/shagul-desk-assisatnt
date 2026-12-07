@@ -8,6 +8,7 @@ dependencies = [
     "ollama>=0.4",
     "python-dotenv>=1.0",
     "httpx>=0.27",
+    "pydantic>=2.6",
 ]
 
 [project.scripts]

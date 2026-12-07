@@ -28,6 +28,10 @@ class Settings:
     history_token_limit: int = int(os.getenv("DESK_HISTORY_TOKENS", "3000"))  # sliding-window budget for history
     pin_first_message: bool = os.getenv("DESK_PIN_FIRST", "1") == "1"      # stretch: keep first user message
     sessions_dir: Path = ROOT / "sessions"
+    # Challenge 3: structured outputs
+    extract_timeout_seconds: float = float(os.getenv("DESK_EXTRACT_TIMEOUT_SECONDS", "300"))
+    max_repairs: int = int(os.getenv("DESK_MAX_REPAIRS", "2"))
+    results_dir: Path = ROOT / "results"
 
 
 settings = Settings()

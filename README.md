@@ -35,7 +35,13 @@ desk doctor
 ```
 desk/                   application code (grows each challenge)
   config.py             env-based settings
-  cli.py                `desk` command (pre-setup: `desk doctor`)
+  cli.py                `desk` command: doctor, ask, chat, extract, accuracy
+  llm.py                model calls with retry (plain, streaming, JSON-schema mode)
+  chat.py               Ch02 interactive chat
+  schema.py             Ch03 OrderRequest schema + validators (multi-intent rule documented here)
+  extract.py            Ch03 email -> OrderRequest, repair loop, needs_review
+  evaluate.py           Ch03 field-level accuracy + SKU reality check
+results/                Ch03 output: results.jsonl, needs_review.jsonl
 scripts/
   generate_seed.py      regenerates catalog.csv, orders.db, planted_mismatches.json
 data/
@@ -43,8 +49,16 @@ data/
   orders.db             500 orders, 25 customers (SQLite)
   policies/             12 policy docs (markdown)
   emails/               30 customer emails
+  labels/               hand labels (Ch03: 15 emails)
   planted_mismatches.json   ANSWER KEY for Challenge 12 - never give this to the agent
 NOTES.md                Break it results, per challenge
+```
+
+## Challenge 3 commands
+```bash
+desk extract            # all 30 emails -> results/results.jsonl + results/needs_review.jsonl
+desk extract 5 11       # re-run selected emails only (others in the files are kept)
+desk accuracy -v        # field-level accuracy on the 15 labelled emails, SKU check, list of misses
 ```
 
 See [data/README.md](data/README.md) for the data schema and the scenarios built into it.

@@ -1,6 +1,7 @@
 """Desk command-line entry point.
 
-Commands: `desk doctor` (pre-setup), `desk ask` (Challenge 1), `desk chat` (Challenge 2).
+Commands: `desk doctor` (pre-setup), `desk ask` (Challenge 1), `desk chat` (Challenge 2),
+`desk extract` and `desk accuracy` (Challenge 3).
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ import json
 import sqlite3
 import sys
 import urllib.request
+from pathlib import Path
 
 from desk.config import DATA_DIR, settings
 
@@ -82,7 +84,22 @@ def main(argv: list[str] | None = None) -> int:
     p_chat.add_argument("--temperature", type=float, help="sampling temperature")
     p_chat.add_argument("--show-thinking", action="store_true", help="print the model's reasoning (dimmed)")
     p_chat.add_argument("--load", metavar="NAME", help="start from a saved session")
+    p_ext = sub.add_parser("extract", help="extract OrderRequest JSON from the customer emails")
+    p_ext.add_argument("emails", nargs="*", help="email numbers to run, e.g. 5 11 (default: all 30)")
+    p_ext.add_argument("--model", help=f"override DESK_MODEL (default {settings.model})")
+    p_ext.add_argument("--out", type=Path, help="output folder (default results/)")
+    p_acc = sub.add_parser("accuracy", help="field-level accuracy of results against the hand labels")
+    p_acc.add_argument("--results", type=Path, help="results folder (default results/)")
+    p_acc.add_argument("-v", "--verbose", action="store_true", help="list every miss")
     args = parser.parse_args(argv)
+
+    if args.command == "extract":
+        from desk.extract import run_batch
+        return run_batch(args.emails or None, args.model, args.out)
+
+    if args.command == "accuracy":
+        from desk.evaluate import accuracy_report
+        return accuracy_report(args.results, args.verbose)
 
     if args.command == "chat":
         from desk.chat import run_chat

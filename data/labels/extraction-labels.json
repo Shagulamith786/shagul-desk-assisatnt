@@ -1,0 +1,82 @@
+{
+  "_about": "Hand labels for Challenge 3 (15 of 30 emails). Rules follow desk/schema.py: intent = first request in reading order; line_items only for things to buy/quote/add; sku is the exact catalog SKU, or null when the email is ambiguous or the product is not in catalog.csv. {\"any_of\": [...]} marks fields where more than one reading is defensible.",
+  "email-01": {
+    "company": "Apex Industries", "intent": "order", "other_intents": [], "order_ids": [],
+    "requested_date": "2026-12-05", "urgency": "normal",
+    "line_items": [{"sku": "MS-VLV-0200", "quantity": 40}, {"sku": "MS-FIT-0250", "quantity": 100},
+                   {"sku": "MS-FST-0160", "quantity": 10}]
+  },
+  "email-02": {
+    "company": "Everest Construction", "intent": "status", "other_intents": [], "order_ids": ["MS-10422"],
+    "requested_date": null, "urgency": "normal", "line_items": []
+  },
+  "email-03": {
+    "company": "Apex Industries", "intent": "complaint", "other_intents": [], "order_ids": ["MS-10021"],
+    "requested_date": null, "urgency": "high", "line_items": []
+  },
+  "email-05": {
+    "_note": "2-inch brass valve matches ball, gate and butterfly valves, so its sku is null",
+    "company": "Pioneer HVAC", "intent": "order", "other_intents": ["status", "other"], "order_ids": [],
+    "requested_date": null, "urgency": "normal",
+    "line_items": [{"sku": null, "quantity": 30}, {"sku": "MS-PMP-0120", "quantity": 2}]
+  },
+  "email-06": {
+    "_note": "20 L degreaser is not in the catalog (only 500 ml, 1 L, 5 L)",
+    "company": "Narmada Chemicals", "intent": "order", "other_intents": [], "order_ids": [],
+    "requested_date": {"any_of": [null, "2026-12-03"]}, "urgency": "normal",
+    "line_items": [{"sku": null, "quantity": 15}, {"sku": "MS-PPE-0280", "quantity": 600},
+                   {"sku": "MS-CHM-0120", "quantity": 20}]
+  },
+  "email-07": {
+    "company": "Fusion Auto Components", "intent": {"any_of": ["status", "complaint"]}, "other_intents": [],
+    "order_ids": ["MS-10214"], "requested_date": null, "urgency": {"any_of": ["normal", "high"]},
+    "line_items": []
+  },
+  "email-08": {
+    "company": "Horizon Refineries", "intent": "status", "other_intents": ["return"],
+    "order_ids": ["MS-10492", "MS-10225"], "requested_date": null, "urgency": "normal", "line_items": []
+  },
+  "email-09": {
+    "company": "Jaipur Metalcraft", "intent": "other", "other_intents": [], "order_ids": ["MS-10257"],
+    "requested_date": null, "urgency": "normal", "line_items": []
+  },
+  "email-10": {
+    "company": "Deccan Pumps & Motors", "intent": {"any_of": ["complaint", "return"]}, "other_intents": [],
+    "order_ids": ["MS-10146"], "requested_date": null, "urgency": "high", "line_items": []
+  },
+  "email-11": {
+    "company": "Bharat Fabricators", "intent": "status", "other_intents": ["order", "return", "other"],
+    "order_ids": ["MS-10322", "MS-10272"], "requested_date": null, "urgency": {"any_of": ["normal", "high"]},
+    "line_items": [{"sku": "MS-PMP-0110", "quantity": 3}]
+  },
+  "email-14": {
+    "_note": "vests are 'lime or yellow' and boots are mixed sizes, so both skus are null",
+    "company": "Rajdhani Builders", "intent": "order", "other_intents": [], "order_ids": [],
+    "requested_date": "2026-12-10", "urgency": "normal",
+    "line_items": [{"sku": "MS-PPE-0120", "quantity": 200}, {"sku": null, "quantity": 200},
+                   {"sku": null, "quantity": 50}]
+  },
+  "email-18": {
+    "company": "Orion Packaging", "intent": "order", "other_intents": [], "order_ids": [],
+    "requested_date": null, "urgency": "normal",
+    "line_items": [{"sku": "MS-HSE-0170", "quantity": 340}]
+  },
+  "email-22": {
+    "company": "Quantum Electricals", "intent": "order", "other_intents": [], "order_ids": [],
+    "requested_date": {"any_of": [null, "2026-12-31"]}, "urgency": "low",
+    "line_items": [{"sku": "MS-ELC-0130", "quantity": 25}, {"sku": "MS-ELC-0210", "quantity": 10},
+                   {"sku": "MS-ELC-0150", "quantity": 100}]
+  },
+  "email-25": {
+    "_note": "cutting discs are not in the catalog",
+    "company": "Vindhya Cement", "intent": "order", "other_intents": [], "order_ids": [],
+    "requested_date": {"any_of": [null, "2026-12-02"]}, "urgency": "high",
+    "line_items": [{"sku": "MS-TLS-0190", "quantity": 4}, {"sku": null, "quantity": null}]
+  },
+  "email-27": {
+    "_note": "no M10 zinc-plated hex bolt in the catalog",
+    "company": "Tirupati Plastics", "intent": "order", "other_intents": ["other"], "order_ids": [],
+    "requested_date": null, "urgency": "normal",
+    "line_items": [{"sku": null, "quantity": 10}, {"sku": "MS-TLS-0260", "quantity": 5}]
+  }
+}

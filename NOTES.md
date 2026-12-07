@@ -22,7 +22,10 @@ Record what actually happened for each challenge's Break it experiments: the com
   - Blank terminal for **364 seconds**, then: `error: gave up after 3 attempts: timed out after 120s`
   - **Finding 1:** the user sees nothing until the full answer is ready. On CPU at about 8 tokens/s, a long answer takes longer than the timeout, so the user gets no answer at all. Streaming (Ch02) shows tokens as they arrive.
   - **Finding 2:** retrying a timeout caused by slow generation only wastes time: each retry restarts the same 120s+ generation. Retry fits transient errors (429, connection drop), not "the answer is long".
-- [ ] "What is Meridian's return window for opened items?"
+- [x] **"What is Meridian's return window for opened items?"** (run 2026-12-07, after Ch03)
+  - Reply: *"Meridian's policy states that **opened items are non-returnable**..."*, plus a made-up support address (`support@meridian.co.in`) and phone number
+  - Truth (`returns-policy-2025.md`): opened items **are** returnable within 30 days if unused, 45 days for gold-tier customers, with a 10% restocking fee
+  - **Finding:** it stated the opposite of the real policy, with confidence and with invented contact details. The model has never seen our documents. Ch04 (RAG) addresses this.
 
 ### Other observations
 - `think=False` does not stop qwen3:4b from reasoning. Output tokens (280-483) are far more than the visible answer needs, which explains much of the latency. The reasoning is stripped in `_strip_thinking`. Try `llama3.1:8b` for comparison.
@@ -61,8 +64,64 @@ Record what actually happened for each challenge's Break it experiments: the com
   - **Finding:** a sliding window forgets silently, and the model can't tell "never said" from "dropped". Resending everything is no better: it gets slower and more expensive every turn. Ch09 (compaction, memory) addresses both.
 
 ## Ch03 - Structured outputs
-- [ ] Count invented SKUs for products described in words
-- [ ] Policy question in chat: how confident, how unsourced
+
+Commands: `desk extract` (all 30 emails), then `desk accuracy -v`. Model qwen3:4b, temperature 0, Ollama `format=<JSON schema>`.
+
+### Design
+- Schema: [desk/schema.py](desk/schema.py). JSON-schema mode constrains decoding; Pydantic validators also check SKU format `MS-ABC-0000`, order ID format `MS-12345`, quantity > 0, confidence 0-1, and the cross-field rules.
+- **Multi-intent rule:** `intent` is the intent of the *first* request in reading order. `other_intents` holds the remaining distinct intents in order, never repeating `intent`. `line_items` holds only products to buy, quote or add, so it is allowed only if `order` is among the intents. Cancellations, payment terms and document requests are `other`.
+- Repair: on a validation failure, the errors go back to the model as a new user message, up to 2 times. Anything still failing goes to `results/needs_review.jsonl`.
+- Labels: 15 emails in `data/labels/extraction-labels.json` (01, 02, 03, 05, 06, 07, 08, 09, 10, 11, 14, 18, 22, 25, 27). `any_of` is used where two readings are defensible.
+
+### Done when
+- [x] **100% accounted for:** 27/30 valid (21 on the first try, 6 after repair), 3 in needs_review (emails 11, 15, 27), 0 unparsed
+- [x] Accuracy report with one command: `desk accuracy`
+- [x] Multi-intent handled by an explicit, validated rule (above). Email-05 → `order + [status, other]`, email-08 → `status + [return]`, email-30 → `order + [status, complaint]`
+- Cost: 29,083 in / 8,888 out tokens for 30 emails, 1,371s wall time (46s per email, CPU only)
+
+### Field-level accuracy (15 labelled emails, needs_review counts as wrong)
+| field | correct | accuracy |
+|---|---|---|
+| company | 13/15 | 86.7% |
+| intent | 12/15 | 80.0% |
+| other_intents | 12/15 | 80.0% |
+| order_ids | 12/15 | 80.0% |
+| requested_date | 12/15 | 80.0% |
+| urgency | 5/15 | 33.3% |
+| line_items.count | 13/15 | 86.7% |
+| line_items.skus | 7/15 | 46.7% |
+| line_items.quantities | 13/15 | 86.7% |
+| **overall** | **99/135** | **73.3%** |
+
+Emails fully correct: 2/15. "A couple of the 1 HP gear pumps" → 2 and "about two hundred" → 200 now come out as numbers (they stayed as words in Ch02).
+
+### What the repair loop caught (15 repair prompts in total)
+- Product words in the SKU field: `'2-inch brass valve'`, `'63A cable gland sets'`, `'4-inch bench vise'`
+- Garbled order IDs: `MS-1042:22`, `MS-1:0272`
+- An order ID in the SKU field: `MS-10322`
+- **After being told the format, the model made up SKUs that fit it:** `MS-63A-0000`, `MS-M10-0001`. The repair made the value valid, not true.
+- Intent rule broken: `other_intents` repeated the primary intent; `line_items` present with no `order` intent
+- Emails 11 (4 intents), 15 and 27 still failed after 2 repairs → needs_review. The longest, messiest emails are the ones that fail.
+
+### Other observations
+- **Urgency is the weakest field (33%):** the model marks almost everything `high`; a routine order (email-01) and a plain status question (email-02) both came out high. The rule in the field description is not enough for a 4B model, or my labels are stricter than the rule. Either way, an enum without a calibrated rule gives you valid but useless values.
+- **Placeholders from the schema leak into the data:** email-05 got `order_ids: ["MS-12345"]`, the example written in my field description. Format examples in descriptions become values.
+- Email-06 `requested_date: 2026-11-26` is the email's *sent* date, not a delivery date.
+
+### Break it
+- [x] **Invented SKUs for products described in words**
+  - Of the SKUs the model filled in itself (not copied from the email): **4 filled, 4 do not exist in catalog.csv (100%)**
+    - email-05: `MS-ABC-0001` for "2-inch brass valve", `MS-ABC-0002` for "1 HP gear pumps"
+    - email-30: `MS-ABC-0001` for "1-inch PVC valves", `MS-ABC-0002` for "stainless"
+  - The model copied `MS-ABC-0000` from my schema description and counted up. Each SKU passes the regex, so validation accepts it.
+  - Two more made-up SKUs (`MS-63A-0000`, `MS-M10-0001`) were caught only because they broke the format. A plausible-looking fake such as `MS-PMP-0125` would have gone straight through.
+  - Elsewhere the model mostly gave up: `line_items.skus` is right in only 7/15. It returned null even for unambiguous products (63A MCB = `MS-ELC-0150`, 5-inch angle grinder = `MS-TLS-0190`), because it has never seen the catalog.
+  - **Finding:** structured output guarantees the *shape*, not the *truth*. The schema can check that a SKU looks like a SKU, but only the catalog can say whether it exists. The model needs our data at question time. Ch04 provides it.
+- [x] **Policy question in chat:** "A customer opened a bench vise but never used it. Can they return it, within how many days, and is there a restocking fee?"
+  - Reply opens with *"I don't have access to Meridian's specific return policies"*, then: *"most distributors allow **14–30 days** from delivery for unused items"*, "must be unused/**unopened**", "They'll check your return eligibility **within 24 hours**", and ends with *"(Note: I won't guess policy terms)"*, straight after guessing them
+  - Truth: 30 days for opened-but-unused items (45 for gold tier), 10% restocking fee (`returns-policy-2025.md`, effective 2025-10-01)
+  - No source, no citation, and a fabricated turnaround time. The Ch02 "say you don't know" rule makes it hedge, but it still guesses. With the plain `desk ask` prompt it was worse: "opened items are non-returnable" (see Ch01).
+  - **Finding:** the model cannot answer policy questions, because the policies are not in its context. It needs retrieval plus citations so that each claim can be checked → Ch04.
 
 ## Ch04 - Naive RAG
 - [ ] Exact SKU search `MS-VLV-0200`
