@@ -89,16 +89,16 @@ def load_catalog() -> dict[str, str]:
         return {row["sku"]: row["name"] for row in csv.DictReader(f)}
 
 
-def accuracy_report(results_dir: Path | None = None, verbose: bool = False) -> int:
+def accuracy_data(results_dir: Path | None = None) -> dict | None:
+    """Everything the accuracy report shows, as data (used by the CLI and the web UI)."""
     results_dir = results_dir or settings.results_dir
     labels = {k: v for k, v in json.loads(LABELS_PATH.read_text()).items() if not k.startswith("_")}
     results, review = load_results(results_dir)
     if not results and not review:
-        print(f"no results in {results_dir}/ - run: desk extract")
-        return 1
+        return None
 
     correct = Counter()
-    misses: list[str] = []
+    misses: list[dict] = []
     for eid, gold in sorted(labels.items()):
         g = _gold_values(gold)
         r = results.get(eid)
@@ -108,41 +108,66 @@ def accuracy_report(results_dir: Path | None = None, verbose: bool = False) -> i
                 correct[f] += 1
             else:
                 why = "needs_review" if eid in review else ("no result" if p is None else f"got {p[f]!r}")
-                misses.append(f"  {eid} {f:<22} want {g[f]!r}  {why}")
+                misses.append({"email": eid, "field": f, "want": g[f], "why": why})
 
     n = len(labels)
-    print(f"Field-level accuracy on {n} hand-labelled emails ({results_dir.name}/)")
-    print("─" * 46)
-    for f in FIELDS:
-        print(f"{f:<24} {correct[f]:>3}/{n}  {correct[f] / n:6.1%}")
-    total = sum(correct.values())
-    print("─" * 46)
-    print(f"{'overall':<24} {total:>3}/{n * len(FIELDS)}  {total / (n * len(FIELDS)):6.1%}")
-    exact = sum(1 for eid in labels if not any(m.startswith(f"  {eid} ") for m in misses))
-    print(f"{'emails fully correct':<24} {exact:>3}/{n}")
+    missed = {m["email"] for m in misses}
+    tin = sum(r["input_tokens"] for r in results.values())
+    tout = sum(r["output_tokens"] for r in results.values())
+    lat = sum(r["latency_s"] for r in results.values())
+    return {
+        "results_dir": results_dir.name,
+        "n": n,
+        "fields": [{"field": f, "correct": correct[f], "accuracy": correct[f] / n} for f in FIELDS],
+        "overall": {"correct": sum(correct.values()), "total": n * len(FIELDS),
+                    "accuracy": sum(correct.values()) / (n * len(FIELDS))},
+        "fully_correct": sum(1 for eid in labels if eid not in missed),
+        "misses": misses,
+        "validity": {"valid": len(results), "total": len(results) + len(review),
+                     "repaired": sum(1 for r in results.values() if r["attempts"] > 1),
+                     "needs_review": sorted(review)},
+        "per_email": ({"input_tokens": tin / len(results), "output_tokens": tout / len(results),
+                       "latency_s": lat / len(results)} if results else None),
+        "sku_check": _sku_check(results, load_catalog(), labels),
+    }
 
-    _validity(results, review)
-    _sku_check(results, load_catalog(), labels)
-    if verbose and misses:
+
+def accuracy_report(results_dir: Path | None = None, verbose: bool = False) -> int:
+    d = accuracy_data(results_dir)
+    if d is None:
+        print(f"no results in {(results_dir or settings.results_dir)}/ - run: desk extract")
+        return 1
+    n = d["n"]
+    print(f"Field-level accuracy on {n} hand-labelled emails ({d['results_dir']}/)")
+    print("─" * 46)
+    for f in d["fields"]:
+        print(f"{f['field']:<24} {f['correct']:>3}/{n}  {f['accuracy']:6.1%}")
+    print("─" * 46)
+    o = d["overall"]
+    print(f"{'overall':<24} {o['correct']:>3}/{o['total']}  {o['accuracy']:6.1%}")
+    print(f"{'emails fully correct':<24} {d['fully_correct']:>3}/{n}")
+
+    v = d["validity"]
+    print(f"\nValidity: {v['valid']}/{v['total']} valid ({v['repaired']} after repair), "
+          f"{len(v['needs_review'])} in needs_review, 0 unaccounted")
+    if d["per_email"]:
+        pe = d["per_email"]
+        print(f"Per email (valid): {pe['input_tokens']:.0f} in / {pe['output_tokens']:.0f} out tokens, "
+              f"{pe['latency_s']:.0f}s")
+    sc = d["sku_check"]
+    print(f"\nSKU check (SKUs the model filled in from words, not copied from the email): {sc['filled']} filled, "
+          f"{sc['invented']} do not exist in catalog.csv, {sc['wrong_real']} exist but are the wrong product "
+          f"(labelled emails)")
+    for r in sc["rows"]:
+        print(f"  {r['email']} {r['sku']:<12} {r['problem']:<16} for {r['description']!r}")
+    if verbose and d["misses"]:
         print("\nMisses:")
-        print("\n".join(misses))
+        for m in d["misses"]:
+            print(f"  {m['email']} {m['field']:<22} want {m['want']!r}  {m['why']}")
     return 0
 
 
-def _validity(results: dict, review: set) -> None:
-    total = len(results) + len(review)
-    repaired = sum(1 for r in results.values() if r["attempts"] > 1)
-    print(f"\nValidity: {len(results)}/{total} valid ({repaired} after repair), "
-          f"{len(review)} in needs_review, 0 unaccounted")
-    if results:
-        tin = sum(r["input_tokens"] for r in results.values())
-        tout = sum(r["output_tokens"] for r in results.values())
-        lat = sum(r["latency_s"] for r in results.values())
-        print(f"Per email (valid): {tin / len(results):.0f} in / {tout / len(results):.0f} out tokens, "
-              f"{lat / len(results):.0f}s")
-
-
-def _sku_check(results: dict, catalog: dict[str, str], labels: dict) -> None:
+def _sku_check(results: dict, catalog: dict[str, str], labels: dict) -> dict:
     """Break it: of the SKUs the model filled in itself (not copied from the email), how many exist?"""
     from desk.extract import load_emails
     texts = dict(load_emails())
@@ -157,11 +182,9 @@ def _sku_check(results: dict, catalog: dict[str, str], labels: dict) -> None:
             filled += 1
             if sku not in catalog:
                 invented += 1
-                rows.append(f"  {eid} {sku:<12} DOES NOT EXIST   for {item['description']!r}")
+                rows.append({"email": eid, "sku": sku, "problem": "DOES NOT EXIST", "description": item["description"]})
             elif gold_skus is not None and sku not in gold_skus:
                 wrong_real += 1
-                rows.append(f"  {eid} {sku:<12} real but wrong   ({catalog[sku]}) for {item['description']!r}")
-    print(f"\nSKU check (SKUs the model filled in from words, not copied from the email): {filled} filled, "
-          f"{invented} do not exist in catalog.csv, {wrong_real} exist but are the wrong product (labelled emails)")
-    if rows:
-        print("\n".join(rows))
+                rows.append({"email": eid, "sku": sku, "problem": f"real but wrong ({catalog[sku]})",
+                             "description": item["description"]})
+    return {"filled": filled, "invented": invented, "wrong_real": wrong_real, "rows": rows}

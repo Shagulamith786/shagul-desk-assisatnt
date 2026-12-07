@@ -155,7 +155,16 @@ def main(argv: list[str] | None = None) -> int:
     p_acc = sub.add_parser("accuracy", help="field-level accuracy of results against the hand labels")
     p_acc.add_argument("--results", type=Path, help="results folder (default results/)")
     p_acc.add_argument("-v", "--verbose", action="store_true", help="list every miss")
+    p_srv = sub.add_parser("serve", help="web UI for everything up to Challenge 5")
+    p_srv.add_argument("--host", default="127.0.0.1")
+    p_srv.add_argument("--port", type=int, default=8000)
     args = parser.parse_args(argv)
+
+    if args.command == "serve":
+        import uvicorn
+        print(f"Desk UI on http://{args.host}:{args.port}")
+        uvicorn.run("desk.web.app:app", host=args.host, port=args.port, log_level="warning")
+        return 0
 
     if args.command == "extract":
         from desk.extract import run_batch

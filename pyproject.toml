@@ -12,6 +12,8 @@ dependencies = [
     "faiss-cpu>=1.8",
     "numpy>=1.26",
     "flashrank>=0.2",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
 ]
 
 [project.scripts]
@@ -23,3 +25,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["desk*"]
+
+[tool.setuptools.package-data]
+"desk.web" = ["static/*"]

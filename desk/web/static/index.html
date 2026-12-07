@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk · Meridian Supply Co.</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">D</span><div><strong>Desk</strong><small>Meridian Supply Co. · customer operations</small></div></div>
+  <nav id="tabs">
+    <button data-tab="ask" class="active">Ask</button>
+    <button data-tab="chat">Chat</button>
+    <button data-tab="extract">Extract</button>
+    <button data-tab="lab">Retrieval lab</button>
+    <button data-tab="evals">Evals</button>
+  </nav>
+  <div id="health" class="health" title="Ollama status"><span class="dot"></span><span class="txt">checking…</span></div>
+</header>
+
+<main>
+  <!-- ASK: Ch01 / Ch04 / Ch05 -->
+  <section id="tab-ask" class="tab active">
+    <div class="panel">
+      <h2>Ask a question</h2>
+      <p class="hint">One question, one answer. Choose how much of the pipeline to use: the bare model (Ch01), naive RAG (Ch04) or advanced RAG (Ch05).</p>
+      <form id="ask-form" class="stack">
+        <textarea id="ask-q" rows="3" placeholder="e.g. What is the restocking fee for opened items?"></textarea>
+        <div class="pipeline" data-for="ask"></div>
+        <div class="row"><button type="submit" class="primary">Ask</button><span class="examples" data-target="ask-q">
+          <a>What is the restocking fee for opened items?</a><a>What is the warranty period for pumps?</a><a>MS-VLV-0200</a><a>Can epoxy adhesive be shipped by air?</a><a>What is the capital of France?</a></span></div>
+      </form>
+    </div>
+    <div id="ask-out"></div>
+  </section>
+
+  <!-- CHAT: Ch02 (+ Ch04/05 RAG) -->
+  <section id="tab-chat" class="tab">
+    <div class="chat-layout">
+      <div class="panel chat-main">
+        <div class="row space">
+          <h2>Chat</h2>
+          <div class="row small-gap">
+            <button id="chat-reset" class="ghost">Reset</button>
+            <select id="chat-load"><option value="">Load session…</option></select>
+            <button id="chat-save" class="ghost">Save</button>
+          </div>
+        </div>
+        <div class="pipeline compact" data-for="chat"></div>
+        <div id="chat-log" class="chat-log"><div class="empty">Ask anything. Follow-ups such as “and for PPE?” use the conversation so far.</div></div>
+        <form id="chat-form" class="chat-input">
+          <textarea id="chat-msg" rows="2" placeholder="Message Desk… (Enter to send, Shift+Enter for a new line)"></textarea>
+          <button type="submit" class="primary">Send</button>
+        </form>
+        <div id="chat-stats" class="stats"></div>
+      </div>
+      <aside class="panel chat-side">
+        <h3>Sources for the last turn</h3>
+        <div id="chat-sources" class="muted">None yet.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EXTRACT: Ch03 -->
+  <section id="tab-extract" class="tab">
+    <div class="grid2">
+      <div class="panel">
+        <h2>Email → OrderRequest</h2>
+        <p class="hint">Structured output: JSON-schema mode, Pydantic validation, up to 2 repair prompts, otherwise <code>needs_review</code>.</p>
+        <select id="email-pick"><option value="">Pick one of the 30 emails…</option></select>
+        <textarea id="email-text" rows="14" placeholder="…or paste an email here"></textarea>
+        <div class="row"><button id="extract-run" class="primary">Extract</button><span class="muted small">Takes 20–130 s on this CPU.</span></div>
+      </div>
+      <div class="panel">
+        <h2>Result</h2>
+        <div id="extract-out" class="muted">Run an extraction, or pick an email to see the saved batch result and its hand label.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RETRIEVAL LAB: Ch04 vs Ch05 -->
+  <section id="tab-lab" class="tab">
+    <div class="panel">
+      <h2>Retrieval lab</h2>
+      <p class="hint">Retrieval only, no model answer. Compare the naive Ch04 pipeline with the Ch05 pipeline side by side, and switch each Ch05 step on or off.</p>
+      <form id="lab-form" class="stack">
+        <input id="lab-q" placeholder="e.g. How long do I have to return an opened item?">
+        <details><summary>Conversation history for a follow-up (optional)</summary>
+          <textarea id="lab-hist" rows="3" placeholder="user: What is the warranty period for pumps?&#10;assistant: 18 months."></textarea></details>
+        <div class="pipeline" data-for="lab" data-nomode="1"></div>
+        <div class="row"><button type="submit" class="primary">Compare</button><span class="examples" data-target="lab-q">
+          <a>How long do I have to return an opened item?</a><a>MS-PMP-0120</a><a>Who must approve a 12% volume discount?</a><a>Which carriers can carry Class 3 flammable goods?</a></span></div>
+      </form>
+    </div>
+    <div class="grid2" id="lab-out"></div>
+  </section>
+
+  <!-- EVALS: Ch03 + Ch05 -->
+  <section id="tab-evals" class="tab">
+    <div class="panel"><h2>Retrieval ablation (Ch05)</h2><div id="ev-rag" class="muted">Loading…</div></div>
+    <div class="panel"><h2>Extraction accuracy (Ch03)</h2><div id="ev-ext" class="muted">Loading…</div></div>
+  </section>
+</main>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-head"><strong id="drawer-title"></strong><button id="drawer-close" class="ghost">✕</button></div>
+  <div id="drawer-meta" class="muted small"></div>
+  <pre id="drawer-body"></pre>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
